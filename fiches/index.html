@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fiches de révision (de Coef)</title>
+<meta name="description" content="Toutes les fiches et méthodes de Coef, par matière. Chacune s’ouvre aussi dans l’app.">
+<link rel="canonical" href="https://coef-app.github.io/fiches/">
+<link rel="icon" href="/icone.png">
+<link rel="apple-touch-icon" href="/icone.png">
+<meta name="apple-itunes-app" content="app-id=6805438755">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coef">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://coef-app.github.io/fiches/">
+<meta property="og:title" content="Fiches de révision (de Coef)">
+<meta property="og:description" content="Toutes les fiches et méthodes de Coef, par matière. Chacune s’ouvre aussi dans l’app.">
+<meta property="og:image" content="https://coef-app.github.io/icone.png">
+<style>
+:root{--plan:#F3F1EC;--surface:#FFFFFF;--eleve:#F1EFE9;--encre:#0A0A0B;--encre2:#44444B;--discret:#6B6B74;--grille:#E9E7E1;--axe:#C2C1BB;--accent:#0A0A0B;--sur-accent:#FFFFFF;--teinte:#B5872E;--teinte-fond:#eae1d0;--teinte-encre:#795b22;--critique:#be4e3a}
+@media (prefers-color-scheme:dark){:root{--plan:#121212;--surface:#242424;--eleve:#2C2C2C;--encre:#FFFFFF;--encre2:#DCDCDC;--discret:#A6A6A6;--grille:#383838;--axe:#5A5A5A;--accent:#DCDCDC;--sur-accent:#0A0A0B;--teinte:#C99A3F;--teinte-fond:#372d1b;--teinte-encre:#C99A3F;--critique:#d96f5c}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--plan);color:var(--encre);
+  font:17px/1.55 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+main{max-width:680px;margin:0 auto;padding:20px 20px 64px}
+/* Le bandeau du haut (25/11, Noé : « le mettre tout en haut […] des centaines de fiches comme ça sur l'appli ») :
+   la forme de la bannière de Safari, que les navigateurs d'Instagram, de Snapchat ou de WhatsApp n'affichent pas. */
+header.bandeau{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:20px;padding:10px 12px;margin:0 0 28px}
+header.bandeau img{display:block;width:44px;height:44px;border-radius:10px}
+header.bandeau .texte{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+/* Le logo (26/11) : un masque sur le dessin, pour qu'il prenne l'encre du thème, clair ou sombre ; « Coef » reste le texte du lien. */
+header.bandeau .marque{display:block;width:48px;height:13px;margin:2px 0 5px;background:var(--encre);-webkit-mask:url(/marque.svg) center/contain no-repeat;mask:url(/marque.svg) center/contain no-repeat;font-size:0;color:transparent;text-decoration:none}
+header.bandeau span{font-size:13.5px;color:var(--encre2)}
+/* « celle-ci » ne se coupe pas à son trait d'union. */
+.ns{white-space:nowrap}
+header.bandeau .obtenir{flex-shrink:0;background:var(--accent);color:var(--sur-accent);text-decoration:none;font-weight:600;font-size:14.5px;border-radius:20px;padding:7px 14px}
+.surtitre{font-size:13.5px;font-weight:600;color:var(--teinte-encre);margin:0 0 6px;letter-spacing:0.1px}
+h1{font-size:32px;line-height:1.15;letter-spacing:-0.9px;font-weight:700;margin:0 0 14px;color:var(--teinte-encre)}
+.essentiel{font-size:18.5px;line-height:1.5;margin:0 0 8px}
+h2{font-size:21px;line-height:1.25;letter-spacing:-0.3px;margin:34px 0 12px}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:22px}
+li{margin:0 0 6px}
+li::marker{color:var(--teinte-encre)}
+.encadre{border-left:3px solid var(--teinte);background:var(--teinte-fond);border-radius:6px;padding:12px 16px;margin:0 0 14px}
+.encadre strong{display:block;color:var(--teinte-encre);margin-bottom:4px}
+.exemple{background:var(--surface);border-radius:16px;padding:14px 16px;margin:0 0 14px}
+.exemple strong{display:block;margin-bottom:4px}
+.exemple .enonce{color:var(--discret)}
+.exemple p:last-child{margin-bottom:0}
+.piege strong{color:var(--critique)}
+.etapes{list-style:none;padding:0;counter-reset:etape}
+.etapes li{display:flex;gap:14px;margin:0 0 12px}
+.etapes li::before{counter-increment:etape;content:counter(etape);font-weight:700;font-size:20px;line-height:1.25;color:var(--teinte-encre);min-width:14px}
+.tableau{overflow-x:auto;margin:0 0 14px;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;font-size:15.5px;min-width:60%}
+th,td{border:1px solid var(--axe);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--grille);font-weight:600}
+pre{background:var(--eleve);border:1px solid var(--grille);border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:0 0 14px}
+figure{margin:6px 0 16px;text-align:center;color:var(--encre)}
+figure svg{width:100%;height:auto}
+figcaption{color:var(--discret);font-size:14px;margin-top:6px}
+.schema [fill="#acce57"]{fill:var(--teinte)}
+.schema [stroke="#acce57"]{stroke:var(--teinte)}
+.schema [fill="#d15c3e"]{fill:var(--discret)}
+.schema [stroke="#d15c3e"]{stroke:var(--discret)}
+.retenir{border:1.5px solid var(--teinte-encre);border-radius:14px;padding:14px 18px 4px;margin:34px 0 0}
+.retenir h2{margin:0 0 10px;font-size:18px;color:var(--teinte-encre)}
+math{font-size:1.05em}
+.coef{background:var(--surface);border-radius:24px;padding:20px;margin:40px 0 0}
+.coef h2{margin:0 0 8px}
+.coef p{color:var(--encre2)}
+.bouton{display:inline-block;background:var(--accent);color:var(--sur-accent);text-decoration:none;font-weight:600;border-radius:28px;padding:13px 22px;margin:6px 8px 4px 0}
+.bouton.contour{background:transparent;color:var(--encre);border:1.5px solid var(--axe)}
+.ouvrir{display:inline-block;margin-top:10px;color:var(--discret);font-size:14.5px;font-weight:600}
+.voir{margin:30px 0 0}
+.voir h2{font-size:16px;color:var(--discret);margin:0 0 8px}
+.voir a{display:block;padding:9px 0;font-weight:600;text-decoration:none;color:var(--encre);border-top:1px solid var(--grille)}
+footer.site{margin-top:44px;color:var(--discret);font-size:13px;line-height:1.7}
+footer.site a{color:var(--discret)}
+</style>
+</head>
+<body>
+<main>
+<header class="bandeau">
+  <a href="/"><img src="/icone.png" alt="" width="44" height="44"></a>
+  <div class="texte"><a class="marque" href="/">Coef</a></div>
+  <a class="obtenir" id="obtenir" href="https://apps.apple.com/app/apple-store/id6805438755?pt=129314230&ct=partage&mt=8">Télécharger</a>
+</header>
+<h1>Fiches de révision (de Coef)</h1>
+<p class="essentiel">Toutes les fiches et méthodes de Coef, par matière. Chacune s’ouvre aussi dans l’app.</p>
+<nav class="voir" aria-label="Fiches · Allemand">
+  <h2>Fiches · Allemand</h2>
+  <a href="/fiches/le-present-et-la-place-du-verbe">Le présent et la place du verbe</a>
+  <a href="/fiches/les-cas-et-les-articles">Les cas et les articles</a>
+  <a href="/fiches/le-passe-le-parfait-et-le-preterit">Le passé : le parfait et le prétérit</a>
+  <a href="/fiches/les-verbes-de-modalite-et-le-futur">Les verbes de modalité et le futur</a>
+  <a href="/fiches/les-prepositions">Les prépositions</a>
+  <a href="/fiches/les-subordonnees-et-les-relatives">Les subordonnées et les relatives</a>
+  <a href="/fiches/comprendre-un-document-et-s-exprimer-langue-allemand">Comprendre un document et s’exprimer</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Anglais">
+  <h2>Fiches · Anglais</h2>
+  <a href="/fiches/le-present-simple-et-le-present-en-be-ing">Le présent simple et le présent en be + -ing</a>
+  <a href="/fiches/le-preterit">Le prétérit</a>
+  <a href="/fiches/le-present-perfect">Le present perfect</a>
+  <a href="/fiches/le-futur-et-le-conditionnel-langue-anglais">Le futur et le conditionnel</a>
+  <a href="/fiches/poser-une-question-et-dire-non">Poser une question et dire non</a>
+  <a href="/fiches/les-modaux">Les modaux</a>
+  <a href="/fiches/comparer-et-compter">Comparer et compter</a>
+  <a href="/fiches/articles-pronoms-et-possessifs">Articles, pronoms et possessifs</a>
+  <a href="/fiches/le-passif-et-le-discours-indirect">Le passif et le discours indirect</a>
+  <a href="/fiches/comprendre-un-document-en-anglais">Comprendre un document en anglais</a>
+  <a href="/fiches/s-exprimer-a-l-ecrit-et-a-l-oral">S’exprimer à l’écrit et à l’oral</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Anglais · CAP">
+  <h2>Fiches · Anglais · CAP</h2>
+  <a href="/fiches/comprendre-un-texte-en-anglais">Comprendre un texte en anglais</a>
+  <a href="/fiches/ecrire-quelques-phrases-en-anglais">Écrire quelques phrases en anglais</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Arts plastiques">
+  <h2>Fiches · Arts plastiques</h2>
+  <a href="/fiches/les-couleurs">Les couleurs</a>
+  <a href="/fiches/la-composition-le-cadrage-et-la-perspective">La composition, le cadrage et la perspective</a>
+  <a href="/fiches/matieres-gestes-et-formes-de-l-oeuvre">Matières, gestes et formes de l’œuvre</a>
+  <a href="/fiches/analyser-une-oeuvre-d-art">Analyser une œuvre d’art</a>
+  <a href="/fiches/les-grands-reperes-de-l-histoire-de-l-art">Les grands repères de l’histoire de l’art</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Arts plastiques · Terminale">
+  <h2>Fiches · Arts plastiques · Terminale</h2>
+  <a href="/fiches/la-representation-figurer-ressembler-s-ecarter">La représentation : figurer, ressembler, s’écarter</a>
+  <a href="/fiches/l-oeuvre-et-le-spectateur">L’œuvre et le spectateur</a>
+  <a href="/fiches/l-art-et-les-technologies">L’art et les technologies</a>
+  <a href="/fiches/la-presentation-de-l-oeuvre">La présentation de l’œuvre</a>
+  <a href="/fiches/la-methode-de-l-epreuve-ecrite-bac-arts-plastiques">La méthode de l’épreuve écrite</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Biologie-écologie · Terminale">
+  <h2>Fiches · Biologie-écologie · Terminale</h2>
+  <a href="/fiches/l-immunite-innee-et-la-reaction-inflammatoire">L’immunité innée et la réaction inflammatoire</a>
+  <a href="/fiches/l-immunite-adaptative">L’immunité adaptative</a>
+  <a href="/fiches/la-memoire-immunitaire-et-la-vaccination">La mémoire immunitaire et la vaccination</a>
+  <a href="/fiches/la-biodiversite-et-sa-mesure">La biodiversité et sa mesure</a>
+  <a href="/fiches/les-ecosystemes-et-les-pressions-humaines">Les écosystèmes et les pressions humaines</a>
+  <a href="/fiches/les-services-ecosystemiques">Les services écosystémiques</a>
+  <a href="/fiches/la-methode-de-l-epreuve-ecrite-bac-biologie-ecologie">La méthode de l’épreuve écrite</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Chimie, biologie et physiopathologie humaines · Terminale ST2S">
+  <h2>Fiches · Chimie, biologie et physiopathologie humaines · Terminale ST2S</h2>
+  <a href="/fiches/les-pictogrammes-de-danger">Les pictogrammes de danger</a>
+  <a href="/fiches/preparer-une-solution-dissolution-et-dilution">Préparer une solution : dissolution et dilution</a>
+  <a href="/fiches/quantite-de-matiere-et-concentrations">Quantité de matière et concentrations</a>
+  <a href="/fiches/l-oxydoreduction">L’oxydoréduction</a>
+  <a href="/fiches/les-molecules-organiques-du-vivant">Les molécules organiques du vivant</a>
+  <a href="/fiches/le-temps-de-demi-vie">Le temps de demi-vie</a>
+  <a href="/fiches/l-appareil-digestif">L’appareil digestif</a>
+  <a href="/fiches/la-communication-hormonale-et-la-glycemie">La communication hormonale et la glycémie</a>
+  <a href="/fiches/la-grossesse-et-ses-hormones">La grossesse et ses hormones</a>
+  <a href="/fiches/l-expression-du-genome">L’expression du génome</a>
+  <a href="/fiches/la-cancerogenese-et-les-traitements">La cancérogenèse et les traitements</a>
+  <a href="/fiches/la-terminologie-medicale">La terminologie médicale</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Droit et économie · Première">
+  <h2>Fiches · Droit et économie · Première</h2>
+  <a href="/fiches/le-droit-et-ses-sources">Le droit et ses sources</a>
+  <a href="/fiches/regler-un-litige-et-qui-peut-faire-valoir-ses-droits">Régler un litige, et qui peut faire valoir ses droits</a>
+  <a href="/fiches/les-droits-reconnus-aux-personnes">Les droits reconnus aux personnes</a>
+  <a href="/fiches/les-grandes-questions-economiques-et-leurs-indicateurs">Les grandes questions économiques et leurs indicateurs</a>
+  <a href="/fiches/produire-et-repartir-les-richesses">Produire et répartir les richesses</a>
+  <a href="/fiches/le-marche-et-le-financement-de-l-economie">Le marché et le financement de l’économie</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Droit et économie · Terminale STMG">
+  <h2>Fiches · Droit et économie · Terminale STMG</h2>
+  <a href="/fiches/le-contrat-former-executer-sanctionner">Le contrat : former, exécuter, sanctionner</a>
+  <a href="/fiches/la-protection-du-consommateur">La protection du consommateur</a>
+  <a href="/fiches/le-role-de-l-etat-dans-l-economie">Le rôle de l’État dans l’économie</a>
+  <a href="/fiches/la-croissance-et-l-emploi">La croissance et l’emploi</a>
+  <a href="/fiches/la-responsabilite-civile">La responsabilité civile</a>
+  <a href="/fiches/le-contrat-de-travail">Le contrat de travail</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Économie-droit · Bac pro">
+  <h2>Fiches · Économie-droit · Bac pro</h2>
+  <a href="/fiches/la-consommation-des-menages">La consommation des ménages</a>
+  <a href="/fiches/l-inflation-et-le-pouvoir-d-achat">L’inflation et le pouvoir d’achat</a>
+  <a href="/fiches/les-comportements-d-achat">Les comportements d’achat</a>
+  <a href="/fiches/la-consommation-et-le-numerique">La consommation et le numérique</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Éducation musicale">
+  <h2>Fiches · Éducation musicale</h2>
+  <a href="/fiches/les-parametres-du-son-et-les-nuances">Les paramètres du son et les nuances</a>
+  <a href="/fiches/le-rythme-le-tempo-et-l-organisation-de-la-musique">Le rythme, le tempo et l’organisation de la musique</a>
+  <a href="/fiches/les-instruments-les-voix-et-les-formations">Les instruments, les voix et les formations</a>
+  <a href="/fiches/les-grandes-periodes-de-la-musique">Les grandes périodes de la musique</a>
+  <a href="/fiches/ecouter-et-commenter-une-oeuvre-musicale">Écouter et commenter une œuvre musicale</a>
+</nav>
+<nav class="voir" aria-label="Fiches · EMC">
+  <h2>Fiches · EMC</h2>
+  <a href="/fiches/la-republique-et-ses-valeurs">La République et ses valeurs</a>
+  <a href="/fiches/les-droits-et-les-libertes">Les droits et les libertés</a>
+  <a href="/fiches/les-institutions-de-la-ve-republique">Les institutions de la Ve République</a>
+  <a href="/fiches/la-citoyennete-et-l-engagement">La citoyenneté et l’engagement</a>
+  <a href="/fiches/la-justice-emc">La justice</a>
+  <a href="/fiches/l-egalite-et-la-lutte-contre-les-discriminations">L’égalité et la lutte contre les discriminations</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Enseignement scientifique · Première">
+  <h2>Fiches · Enseignement scientifique · Première</h2>
+  <a href="/fiches/les-elements-chimiques-leur-origine-la-radioactivite">Les éléments chimiques : leur origine, la radioactivité</a>
+  <a href="/fiches/les-cristaux">Les cristaux</a>
+  <a href="/fiches/la-cellule-vivante">La cellule vivante</a>
+  <a href="/fiches/le-rayonnement-solaire-et-le-bilan-radiatif-de-la-terre">Le rayonnement solaire et le bilan radiatif de la Terre</a>
+  <a href="/fiches/la-photosynthese-et-le-bilan-thermique-du-corps-humain">La photosynthèse et le bilan thermique du corps humain</a>
+  <a href="/fiches/la-forme-de-la-terre">La forme de la Terre</a>
+  <a href="/fiches/l-age-de-la-terre-et-sa-place-dans-l-univers">L’âge de la Terre et sa place dans l’Univers</a>
+  <a href="/fiches/le-son-et-sa-perception">Le son et sa perception</a>
+  <a href="/fiches/musique-et-nombres-le-son-numerique">Musique et nombres, le son numérique</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Enseignement scientifique · Terminale">
+  <h2>Fiches · Enseignement scientifique · Terminale</h2>
+  <a href="/fiches/l-atmosphere-terrestre-et-la-vie">L’atmosphère terrestre et la vie</a>
+  <a href="/fiches/le-systeme-climatique-et-le-climat-du-futur">Le système climatique et le climat du futur</a>
+  <a href="/fiches/energie-developpement-et-futur-climatique">Énergie, développement et futur climatique</a>
+  <a href="/fiches/deux-siecles-d-energie-electrique">Deux siècles d’énergie électrique</a>
+  <a href="/fiches/transporter-l-electricite-choisir-ses-energies">Transporter l’électricité, choisir ses énergies</a>
+  <a href="/fiches/la-biodiversite-et-son-evolution-terminale-enseignement-scientifique">La biodiversité et son évolution</a>
+  <a href="/fiches/l-evolution-et-celle-de-l-homme">L’évolution, et celle de l’Homme</a>
+  <a href="/fiches/les-modeles-demographiques">Les modèles démographiques</a>
+  <a href="/fiches/les-machines-qui-apprennent">Les machines qui apprennent</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Espagnol">
+  <h2>Fiches · Espagnol</h2>
+  <a href="/fiches/le-present-de-l-indicatif-langue-espagnol">Le présent de l’indicatif</a>
+  <a href="/fiches/les-temps-du-passe">Les temps du passé</a>
+  <a href="/fiches/le-futur-le-conditionnel-et-ir-a">Le futur, le conditionnel et ir a</a>
+  <a href="/fiches/ser-et-estar">Ser et estar</a>
+  <a href="/fiches/gustar-et-les-pronoms">Gustar et les pronoms</a>
+  <a href="/fiches/le-subjonctif-present-et-l-imperatif">Le subjonctif présent et l’impératif</a>
+  <a href="/fiches/por-et-para-l-obligation-comparer">Por et para, l’obligation, comparer</a>
+  <a href="/fiches/comprendre-et-s-exprimer-en-espagnol">Comprendre et s’exprimer en espagnol</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Français · 6e">
+  <h2>Fiches · Français · 6e</h2>
+  <a href="/fiches/les-classes-de-mots">Les classes de mots</a>
+  <a href="/fiches/les-fonctions-dans-la-phrase">Les fonctions dans la phrase</a>
+  <a href="/fiches/conjuguer-les-temps-de-l-indicatif-et-l-imperatif">Conjuguer : les temps de l’indicatif et l’impératif</a>
+  <a href="/fiches/l-orthographe-les-accords-et-les-homophones">L’orthographe : les accords et les homophones</a>
+  <a href="/fiches/les-recits-de-la-6e-contes-fables-mythes">Les récits de la 6e : contes, fables, mythes</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Français · Bac pro">
+  <h2>Fiches · Français · Bac pro</h2>
+  <a href="/fiches/quel-temps-pour-soi">Quel temps pour soi ?</a>
+  <a href="/fiches/lire-un-corpus-de-documents">Lire un corpus de documents</a>
+  <a href="/fiches/l-ecriture-argumentative">L’écriture argumentative</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Français · Brevet">
+  <h2>Fiches · Français · Brevet</h2>
+  <a href="/fiches/comprendre-un-texte-et-repondre-aux-questions">Comprendre un texte et répondre aux questions</a>
+  <a href="/fiches/le-recit-narrateur-point-de-vue-temps">Le récit : narrateur, point de vue, temps</a>
+  <a href="/fiches/les-themes-de-3e">Les thèmes de 3e</a>
+  <a href="/fiches/la-poesie-versification-et-figures-de-style">La poésie : versification et figures de style</a>
+  <a href="/fiches/analyser-une-image">Analyser une image</a>
+  <a href="/fiches/classes-et-fonctions-des-mots">Classes et fonctions des mots</a>
+  <a href="/fiches/la-phrase-simple-et-la-phrase-complexe">La phrase simple et la phrase complexe</a>
+  <a href="/fiches/la-conjugaison-et-la-valeur-des-temps">La conjugaison et la valeur des temps</a>
+  <a href="/fiches/l-orthographe-accords-et-homophones">L’orthographe : accords et homophones</a>
+  <a href="/fiches/le-lexique-former-et-comprendre-les-mots">Le lexique : former et comprendre les mots</a>
+  <a href="/fiches/la-reecriture">La réécriture</a>
+  <a href="/fiches/la-redaction-le-sujet-d-imagination">La rédaction : le sujet d’imagination</a>
+  <a href="/fiches/la-redaction-le-sujet-de-reflexion">La rédaction : le sujet de réflexion</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Français · CAP">
+  <h2>Fiches · Français · CAP</h2>
+  <a href="/fiches/lire-et-comprendre-un-texte">Lire et comprendre un texte</a>
+  <a href="/fiches/lire-une-image">Lire une image</a>
+  <a href="/fiches/ecrire-un-recit">Écrire un récit</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Français · Première">
+  <h2>Fiches · Français · Première</h2>
+  <a href="/fiches/la-poesie-du-xixe-au-xxie-siecle">La poésie du XIXe au XXIe siècle</a>
+  <a href="/fiches/la-versification-anticipees-francais-ecrit">La versification</a>
+  <a href="/fiches/le-theatre-du-xviie-au-xxie-siecle-anticipees-francais-ecrit">Le théâtre du XVIIe au XXIe siècle</a>
+  <a href="/fiches/la-litterature-d-idees-du-xvie-au-xviiie-siecle">La littérature d’idées du XVIe au XVIIIe siècle</a>
+  <a href="/fiches/argumenter-la-these-les-arguments-les-exemples">Argumenter : la thèse, les arguments, les exemples</a>
+  <a href="/fiches/le-roman-et-le-recit-du-moyen-age-au-xxie-siecle">Le roman et le récit, du Moyen Âge au XXIe siècle</a>
+  <a href="/fiches/les-figures-de-style-anticipees-francais-ecrit">Les figures de style</a>
+  <a href="/fiches/les-registres">Les registres</a>
+  <a href="/fiches/analyser-un-texte-l-enonciation-les-temps-les-phrases">Analyser un texte : l’énonciation, les temps, les phrases</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Français · Seconde">
+  <h2>Fiches · Français · Seconde</h2>
+  <a href="/fiches/la-poesie-du-moyen-age-au-xviiie-siecle">La poésie du Moyen Âge au XVIIIe siècle</a>
+  <a href="/fiches/la-versification-seconde-francais">La versification</a>
+  <a href="/fiches/la-litterature-d-idees-et-la-presse-du-xixe-au-xxie-siecle">La littérature d’idées et la presse, du XIXe au XXIe siècle</a>
+  <a href="/fiches/le-roman-et-le-recit-du-xviiie-au-xxie-siecle">Le roman et le récit, du XVIIIe au XXIe siècle</a>
+  <a href="/fiches/le-theatre-du-xviie-au-xxie-siecle-seconde-francais">Le théâtre du XVIIe au XXIe siècle</a>
+  <a href="/fiches/la-phrase-complexe-et-le-discours-rapporte">La phrase complexe et le discours rapporté</a>
+  <a href="/fiches/le-commentaire-de-texte">Le commentaire de texte</a>
+  <a href="/fiches/la-dissertation-et-le-paragraphe-argumente">La dissertation et le paragraphe argumenté</a>
+  <a href="/fiches/les-figures-de-style-seconde-francais">Les figures de style</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Grand oral · Terminale">
+  <h2>Fiches · Grand oral · Terminale</h2>
+  <a href="/fiches/le-grand-oral-en-bref">Le grand oral en bref</a>
+  <a href="/fiches/construire-ses-deux-questions">Construire ses deux questions</a>
+  <a href="/fiches/parler-devant-un-jury-et-lui-repondre">Parler devant un jury et lui répondre</a>
+  <a href="/fiches/le-temps-du-projet-d-orientation">Le temps du projet d’orientation</a>
+</nav>
+<nav class="voir" aria-label="Fiches · HGGSP · Première">
+  <h2>Fiches · HGGSP · Première</h2>
+  <a href="/fiches/la-democratie-penser-conquerir-defendre">La démocratie : penser, conquérir, défendre</a>
+  <a href="/fiches/les-dynamiques-des-puissances-internationales">Les dynamiques des puissances internationales</a>
+  <a href="/fiches/les-frontieres-tracer-franchir-debattre">Les frontières : tracer, franchir, débattre</a>
+  <a href="/fiches/s-informer-revolutions-techniques-et-liberte-de-l-information">S’informer : révolutions techniques et liberté de l’information</a>
+  <a href="/fiches/les-relations-entre-etats-et-religions">Les relations entre États et religions</a>
+  <a href="/fiches/la-dissertation-et-l-etude-critique-de-documents">La dissertation et l’étude critique de documents</a>
+</nav>
+<nav class="voir" aria-label="Fiches · HGGSP · Terminale">
+  <h2>Fiches · HGGSP · Terminale</h2>
+  <a href="/fiches/les-nouveaux-espaces-de-conquete-les-oceans-et-l-espace">Les nouveaux espaces de conquête : les océans et l’espace</a>
+  <a href="/fiches/faire-la-guerre-faire-la-paix">Faire la guerre, faire la paix</a>
+  <a href="/fiches/histoire-et-memoires-des-conflits">Histoire et mémoires des conflits</a>
+  <a href="/fiches/histoire-memoire-et-justice">Histoire, mémoire et justice</a>
+  <a href="/fiches/le-patrimoine-un-enjeu-geopolitique">Le patrimoine, un enjeu géopolitique</a>
+  <a href="/fiches/l-environnement-entre-exploitation-et-protection">L’environnement, entre exploitation et protection</a>
+  <a href="/fiches/l-enjeu-de-la-connaissance">L’enjeu de la connaissance</a>
+  <a href="/fiches/la-methode-dissertation-et-etude-critique-de-documents">La méthode : dissertation et étude critique de documents</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Histoire-Géo · 6e">
+  <h2>Fiches · Histoire-Géo · 6e</h2>
+  <a href="/fiches/la-prehistoire-et-les-premiers-etats">La Préhistoire et les premiers États</a>
+  <a href="/fiches/les-grecs-et-les-romains-recits-fondateurs-et-citoyennete">Les Grecs et les Romains : récits fondateurs et citoyenneté</a>
+  <a href="/fiches/l-empire-romain-le-judaisme-et-le-christianisme">L’Empire romain, le judaïsme et le christianisme</a>
+  <a href="/fiches/habiter-la-terre">Habiter la Terre</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Histoire-Géo · Bac pro">
+  <h2>Fiches · Histoire-Géo · Bac pro</h2>
+  <a href="/fiches/le-jeu-des-puissances-depuis-1945">Le jeu des puissances depuis 1945</a>
+  <a href="/fiches/la-democratie-en-france-depuis-1945">La démocratie en France depuis 1945</a>
+  <a href="/fiches/les-societes-face-aux-risques">Les sociétés face aux risques</a>
+  <a href="/fiches/la-democratie-participative-et-locale">La démocratie participative et locale</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Histoire-Géo · Brevet">
+  <h2>Fiches · Histoire-Géo · Brevet</h2>
+  <a href="/fiches/la-premiere-guerre-mondiale-1914-1918-brevet-histoire-geo">La Première Guerre mondiale (1914-1918)</a>
+  <a href="/fiches/democraties-fragilisees-et-regimes-totalitaires">Démocraties fragilisées et régimes totalitaires</a>
+  <a href="/fiches/la-seconde-guerre-mondiale-une-guerre-d-aneantissement">La Seconde Guerre mondiale, une guerre d’anéantissement</a>
+  <a href="/fiches/la-france-defaite-et-occupee-vichy-collaboration-resistance">La France défaite et occupée : Vichy, collaboration, Résistance</a>
+  <a href="/fiches/le-monde-depuis-1945-guerre-froide-decolonisation-apres-1989">Le monde depuis 1945 : guerre froide, décolonisation, après 1989</a>
+  <a href="/fiches/francaises-et-francais-dans-une-republique-repensee">Françaises et Français dans une République repensée</a>
+  <a href="/fiches/les-dynamiques-territoriales-de-la-france">Les dynamiques territoriales de la France</a>
+  <a href="/fiches/amenager-le-territoire-les-territoires-ultramarins">Aménager le territoire ; les territoires ultramarins</a>
+  <a href="/fiches/la-france-et-l-union-europeenne">La France et l’Union européenne</a>
+  <a href="/fiches/l-emc-la-republique-ses-valeurs-le-citoyen">L’EMC : la République, ses valeurs, le citoyen</a>
+  <a href="/fiches/les-methodes-de-l-epreuve-d-histoire-geographie-et-d-emc">Les méthodes de l’épreuve d’histoire-géographie et d’EMC</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Histoire-Géo · Première">
+  <h2>Fiches · Histoire-Géo · Première</h2>
+  <a href="/fiches/la-revolution-francaise-et-l-empire-1789-1815">La Révolution française et l’Empire (1789-1815)</a>
+  <a href="/fiches/la-france-dans-l-europe-des-nationalites-1848-1871">La France dans l’Europe des nationalités (1848-1871)</a>
+  <a href="/fiches/la-iiie-republique-avant-1914-un-regime-un-empire-colonial">La IIIe République avant 1914 : un régime, un empire colonial</a>
+  <a href="/fiches/la-premiere-guerre-mondiale-1914-1918-premiere-histoire-geo">La Première Guerre mondiale (1914-1918)</a>
+  <a href="/fiches/la-metropolisation-et-les-espaces-de-production">La métropolisation et les espaces de production</a>
+  <a href="/fiches/les-espaces-ruraux-et-la-chine">Les espaces ruraux et la Chine</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Histoire-Géo · Seconde">
+  <h2>Fiches · Histoire-Géo · Seconde</h2>
+  <a href="/fiches/la-mediterranee-antique-athenes-et-rome">La Méditerranée antique : Athènes et Rome</a>
+  <a href="/fiches/la-mediterranee-medievale-entre-trois-civilisations">La Méditerranée médiévale, entre trois civilisations</a>
+  <a href="/fiches/l-ouverture-atlantique-et-le-nouveau-monde">L’ouverture atlantique et le Nouveau Monde</a>
+  <a href="/fiches/renaissance-humanisme-et-reformes-religieuses">Renaissance, humanisme et réformes religieuses</a>
+  <a href="/fiches/l-etat-moderne-la-france-absolutiste-le-modele-anglais">L’État moderne : la France absolutiste, le modèle anglais</a>
+  <a href="/fiches/les-lumieres-et-le-developpement-des-sciences">Les Lumières et le développement des sciences</a>
+  <a href="/fiches/la-societe-d-ordres-tensions-et-mutations">La société d’ordres, tensions et mutations</a>
+  <a href="/fiches/societes-et-environnements-risques-et-ressources">Sociétés et environnements : risques et ressources</a>
+  <a href="/fiches/developpement-et-defis-demographiques">Développement et défis démographiques</a>
+  <a href="/fiches/des-mobilites-generalisees-migrations-et-tourisme">Des mobilités généralisées : migrations et tourisme</a>
+  <a href="/fiches/l-afrique-australe-un-espace-en-mutation">L’Afrique australe, un espace en mutation</a>
+  <a href="/fiches/les-methodes-analyser-un-document-realiser-un-croquis">Les méthodes : analyser un document, réaliser un croquis</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Histoire-Géo · Terminale">
+  <h2>Fiches · Histoire-Géo · Terminale</h2>
+  <a href="/fiches/democraties-fragiles-totalitarismes-et-seconde-guerre-mondiale-1929">Démocraties fragiles, totalitarismes et Seconde Guerre mondiale (1929-1945)</a>
+  <a href="/fiches/un-monde-bipolaire-guerre-froide-et-decolonisation-1945-annees-1970">Un monde bipolaire : guerre froide et décolonisation (1945-années 1970)</a>
+  <a href="/fiches/les-remises-en-cause-des-annees-1970-a-1991">Les remises en cause des années 1970 à 1991</a>
+  <a href="/fiches/le-monde-l-europe-et-la-france-depuis-les-annees-1990">Le monde, l’Europe et la France depuis les années 1990</a>
+  <a href="/fiches/mers-et-oceans-au-coeur-de-la-mondialisation">Mers et océans au cœur de la mondialisation</a>
+  <a href="/fiches/l-union-europeenne-et-la-france-dans-la-mondialisation">L’Union européenne et la France dans la mondialisation</a>
+</nav>
+<nav class="voir" aria-label="Fiches · HLP · Première">
+  <h2>Fiches · HLP · Première</h2>
+  <a href="/fiches/l-art-de-la-parole-la-rhetorique">L’art de la parole : la rhétorique</a>
+  <a href="/fiches/l-autorite-de-la-parole">L’autorité de la parole</a>
+  <a href="/fiches/les-seductions-de-la-parole">Les séductions de la parole</a>
+  <a href="/fiches/decouverte-du-monde-et-pluralite-des-cultures">Découverte du monde et pluralité des cultures</a>
+  <a href="/fiches/decrire-figurer-imaginer-le-monde">Décrire, figurer, imaginer le monde</a>
+  <a href="/fiches/l-homme-et-l-animal">L’homme et l’animal</a>
+  <a href="/fiches/l-interpretation-litteraire-et-l-essai-philosophique">L’interprétation littéraire et l’essai philosophique</a>
+</nav>
+<nav class="voir" aria-label="Fiches · HLP · Terminale">
+  <h2>Fiches · HLP · Terminale</h2>
+  <a href="/fiches/education-transmission-et-emancipation">Éducation, transmission et émancipation</a>
+  <a href="/fiches/les-expressions-de-la-sensibilite">Les expressions de la sensibilité</a>
+  <a href="/fiches/les-metamorphoses-du-moi">Les métamorphoses du moi</a>
+  <a href="/fiches/creation-continuites-et-ruptures">Création, continuités et ruptures</a>
+  <a href="/fiches/histoire-et-violence">Histoire et violence</a>
+  <a href="/fiches/l-humain-et-ses-limites">L’humain et ses limites</a>
+  <a href="/fiches/la-methode-interpretation-et-essai">La méthode : interprétation et essai</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Ingénierie, innovation et développement durable · Terminale STI2D">
+  <h2>Fiches · Ingénierie, innovation et développement durable · Terminale STI2D</h2>
+  <a href="/fiches/le-developpement-durable-et-l-ecoconception">Le développement durable et l’écoconception</a>
+  <a href="/fiches/les-diagrammes-sysml">Les diagrammes SysML</a>
+  <a href="/fiches/le-son-et-les-nuisances-sonores">Le son et les nuisances sonores</a>
+  <a href="/fiches/l-energie-et-la-puissance">L’énergie et la puissance</a>
+  <a href="/fiches/le-codage-et-la-transmission-de-l-information">Le codage et la transmission de l’information</a>
+  <a href="/fiches/la-chaine-de-puissance">La chaîne de puissance</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Italien">
+  <h2>Fiches · Italien</h2>
+  <a href="/fiches/le-present-de-l-indicatif-langue-italien">Le présent de l’indicatif</a>
+  <a href="/fiches/le-passe-compose-et-l-imparfait">Le passé composé et l’imparfait</a>
+  <a href="/fiches/le-futur-et-le-conditionnel-langue-italien">Le futur et le conditionnel</a>
+  <a href="/fiches/les-articles-et-les-prepositions">Les articles et les prépositions</a>
+  <a href="/fiches/les-pronoms-et-le-verbe-piacere">Les pronoms et le verbe piacere</a>
+  <a href="/fiches/comprendre-un-document-et-s-exprimer-langue-italien">Comprendre un document et s’exprimer</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Latin">
+  <h2>Fiches · Latin</h2>
+  <a href="/fiches/les-cas-et-les-deux-premieres-declinaisons">Les cas et les deux premières déclinaisons</a>
+  <a href="/fiches/conjuguer-le-present-l-imparfait-le-parfait">Conjuguer : le présent, l’imparfait, le parfait</a>
+  <a href="/fiches/traduire-une-phrase-latine">Traduire une phrase latine</a>
+  <a href="/fiches/rome-les-reperes-et-l-heritage">Rome : les repères et l’héritage</a>
+</nav>
+<nav class="voir" aria-label="Fiches · LLCA · Terminale">
+  <h2>Fiches · LLCA · Terminale</h2>
+  <a href="/fiches/traduire-un-texte-latin">Traduire un texte latin</a>
+  <a href="/fiches/les-cas-et-les-declinaisons">Les cas et les déclinaisons</a>
+  <a href="/fiches/le-verbe-latin">Le verbe latin</a>
+  <a href="/fiches/les-propositions-subordonnees">Les propositions subordonnées</a>
+  <a href="/fiches/le-lexique-sens-en-contexte-et-etymologie">Le lexique : sens en contexte et étymologie</a>
+  <a href="/fiches/heros-et-familles-maudites">Héros et familles maudites</a>
+  <a href="/fiches/l-essai-sur-un-corpus">L’essai sur un corpus</a>
+</nav>
+<nav class="voir" aria-label="Fiches · LLCER · Première">
+  <h2>Fiches · LLCER · Première</h2>
+  <a href="/fiches/l-imagination-creatrice-et-visionnaire">L’imagination créatrice et visionnaire</a>
+  <a href="/fiches/les-imaginaires-effrayants">Les imaginaires effrayants</a>
+  <a href="/fiches/utopies-et-dystopies">Utopies et dystopies</a>
+  <a href="/fiches/l-amour-et-l-amitie">L’amour et l’amitié</a>
+  <a href="/fiches/la-rencontre-de-l-autre">La rencontre de l’autre</a>
+  <a href="/fiches/analyser-un-texte-en-anglais">Analyser un texte en anglais</a>
+</nav>
+<nav class="voir" aria-label="Fiches · LLCER · Terminale">
+  <h2>Fiches · LLCER · Terminale</h2>
+  <a href="/fiches/la-frontiere-americaine-et-la-rencontre-de-deux-mondes">La Frontière américaine et la rencontre de deux mondes</a>
+  <a href="/fiches/partir-explorer-migrer">Partir, explorer, migrer</a>
+  <a href="/fiches/shakespeare-aujourd-hui">Shakespeare aujourd’hui</a>
+  <a href="/fiches/l-art-qui-denonce-et-qui-fait-debat">L’art qui dénonce et qui fait débat</a>
+  <a href="/fiches/expression-et-construction-de-soi">Expression et construction de soi</a>
+  <a href="/fiches/la-synthese-en-anglais">La synthèse en anglais</a>
+  <a href="/fiches/la-traduction">La traduction</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Management · Première">
+  <h2>Fiches · Management · Première</h2>
+  <a href="/fiches/les-organisations-et-leurs-finalites">Les organisations et leurs finalités</a>
+  <a href="/fiches/manager-une-organisation">Manager une organisation</a>
+  <a href="/fiches/le-diagnostic-les-objectifs-et-les-choix-strategiques">Le diagnostic, les objectifs et les choix stratégiques</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Management, sciences de gestion et numérique · Terminale STMG">
+  <h2>Fiches · Management, sciences de gestion et numérique · Terminale STMG</h2>
+  <a href="/fiches/le-diagnostic-strategique">Le diagnostic stratégique</a>
+  <a href="/fiches/l-approche-mercatique">L’approche mercatique</a>
+  <a href="/fiches/les-choix-strategiques">Les choix stratégiques</a>
+  <a href="/fiches/le-financement-des-investissements">Le financement des investissements</a>
+  <a href="/fiches/la-performance-de-l-entreprise">La performance de l’entreprise</a>
+  <a href="/fiches/le-commerce-en-ligne-et-le-numerique">Le commerce en ligne et le numérique</a>
+  <a href="/fiches/les-styles-de-direction-et-la-decision">Les styles de direction et la décision</a>
+  <a href="/fiches/la-motivation-des-salaries">La motivation des salariés</a>
+  <a href="/fiches/la-responsabilite-societale-des-entreprises">La responsabilité sociétale des entreprises</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Mathématiques · 6e">
+  <h2>Fiches · Mathématiques · 6e</h2>
+  <a href="/fiches/les-nombres-entiers-et-decimaux">Les nombres entiers et décimaux</a>
+  <a href="/fiches/les-fractions">Les fractions</a>
+  <a href="/fiches/calculer-et-la-proportionnalite">Calculer et la proportionnalité</a>
+  <a href="/fiches/les-figures-les-angles-et-la-symetrie">Les figures, les angles et la symétrie</a>
+  <a href="/fiches/perimetres-aires-et-volumes">Périmètres, aires et volumes</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Mathématiques · Brevet">
+  <h2>Fiches · Mathématiques · Brevet</h2>
+  <a href="/fiches/les-nombres-relatifs-et-les-fractions">Les nombres relatifs et les fractions</a>
+  <a href="/fiches/les-puissances-et-la-notation-scientifique">Les puissances et la notation scientifique</a>
+  <a href="/fiches/le-calcul-litteral">Le calcul littéral</a>
+  <a href="/fiches/les-equations-et-les-inequations">Les équations et les inéquations</a>
+  <a href="/fiches/la-proportionnalite-et-les-pourcentages">La proportionnalité et les pourcentages</a>
+  <a href="/fiches/les-fonctions-image-antecedent-lecture-graphique">Les fonctions : image, antécédent, lecture graphique</a>
+  <a href="/fiches/les-fonctions-lineaires-et-affines">Les fonctions linéaires et affines</a>
+  <a href="/fiches/le-theoreme-de-pythagore">Le théorème de Pythagore</a>
+  <a href="/fiches/le-theoreme-de-thales">Le théorème de Thalès</a>
+  <a href="/fiches/la-trigonometrie-brevet-maths">La trigonométrie</a>
+  <a href="/fiches/les-transformations-du-plan">Les transformations du plan</a>
+  <a href="/fiches/aires-volumes-et-grandeurs">Aires, volumes et grandeurs</a>
+  <a href="/fiches/les-statistiques">Les statistiques</a>
+  <a href="/fiches/les-probabilites-brevet-maths">Les probabilités</a>
+  <a href="/fiches/l-arithmetique">L’arithmétique</a>
+  <a href="/fiches/l-algorithmique-et-scratch">L’algorithmique et Scratch</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Mathématiques · CAP">
+  <h2>Fiches · Mathématiques · CAP</h2>
+  <a href="/fiches/proportionnalite-pourcentages-et-tableur">Proportionnalité, pourcentages et tableur</a>
+  <a href="/fiches/les-equations-du-premier-degre">Les équations du premier degré</a>
+  <a href="/fiches/les-probabilites-cap-maths">Les probabilités</a>
+  <a href="/fiches/les-fonctions-et-leur-lecture-graphique">Les fonctions et leur lecture graphique</a>
+  <a href="/fiches/geometrie-perimetres-et-aires">Géométrie, périmètres et aires</a>
+  <a href="/fiches/les-solutions-et-la-concentration">Les solutions et la concentration</a>
+  <a href="/fiches/la-lumiere-et-les-couleurs">La lumière et les couleurs</a>
+  <a href="/fiches/l-electricite-tension-intensite-puissance">L’électricité : tension, intensité, puissance</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Mathématiques · Première">
+  <h2>Fiches · Mathématiques · Première</h2>
+  <a href="/fiches/les-fractions-les-puissances-et-les-racines-carrees">Les fractions, les puissances et les racines carrées</a>
+  <a href="/fiches/le-calcul-litteral-les-equations-et-les-inequations">Le calcul littéral, les équations et les inéquations</a>
+  <a href="/fiches/les-pourcentages-et-les-evolutions">Les pourcentages et les évolutions</a>
+  <a href="/fiches/lire-et-etudier-une-fonction">Lire et étudier une fonction</a>
+  <a href="/fiches/le-nombre-derive-la-tangente-et-les-variations">Le nombre dérivé, la tangente et les variations</a>
+  <a href="/fiches/le-second-degre-anticipees-maths">Le second degré</a>
+  <a href="/fiches/les-suites-arithmetiques-et-geometriques">Les suites arithmétiques et géométriques</a>
+  <a href="/fiches/les-probabilites-conditionnelles-anticipees-maths">Les probabilités conditionnelles</a>
+  <a href="/fiches/les-variables-aleatoires">Les variables aléatoires</a>
+  <a href="/fiches/les-statistiques-et-les-tableaux-croises">Les statistiques et les tableaux croisés</a>
+  <a href="/fiches/le-produit-scalaire">Le produit scalaire</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Mathématiques · Seconde">
+  <h2>Fiches · Mathématiques · Seconde</h2>
+  <a href="/fiches/les-ensembles-de-nombres-et-les-intervalles">Les ensembles de nombres et les intervalles</a>
+  <a href="/fiches/puissances-racines-carrees-et-calcul-litteral">Puissances, racines carrées et calcul littéral</a>
+  <a href="/fiches/equations-et-inequations">Équations et inéquations</a>
+  <a href="/fiches/fonctions-image-antecedent-variations">Fonctions : image, antécédent, variations</a>
+  <a href="/fiches/les-fonctions-affines-et-les-fonctions-de-reference">Les fonctions affines et les fonctions de référence</a>
+  <a href="/fiches/vecteurs-et-reperage">Vecteurs et repérage</a>
+  <a href="/fiches/droites-et-systemes-d-equations">Droites et systèmes d’équations</a>
+  <a href="/fiches/statistiques-et-pourcentages">Statistiques et pourcentages</a>
+  <a href="/fiches/probabilites-et-echantillonnage">Probabilités et échantillonnage</a>
+  <a href="/fiches/algorithmique-et-programmation-en-python">Algorithmique et programmation en Python</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Mathématiques · Terminale">
+  <h2>Fiches · Mathématiques · Terminale</h2>
+  <a href="/fiches/les-suites-recurrence-et-limites">Les suites : récurrence et limites</a>
+  <a href="/fiches/limites-continuite-derivation-et-convexite">Limites, continuité, dérivation et convexité</a>
+  <a href="/fiches/la-fonction-exponentielle-bac-mathematiques">La fonction exponentielle</a>
+  <a href="/fiches/le-logarithme-neperien">Le logarithme népérien</a>
+  <a href="/fiches/les-fonctions-sinus-et-cosinus">Les fonctions sinus et cosinus</a>
+  <a href="/fiches/primitives-et-equations-differentielles">Primitives et équations différentielles</a>
+  <a href="/fiches/le-calcul-integral-bac-mathematiques">Le calcul intégral</a>
+  <a href="/fiches/les-probabilites-conditionnelles-bac-mathematiques">Les probabilités conditionnelles</a>
+  <a href="/fiches/variables-aleatoires-et-loi-binomiale">Variables aléatoires et loi binomiale</a>
+  <a href="/fiches/sommes-de-variables-aleatoires-et-loi-des-grands-nombres">Sommes de variables aléatoires et loi des grands nombres</a>
+  <a href="/fiches/le-denombrement">Le dénombrement</a>
+  <a href="/fiches/vecteurs-droites-et-plans-de-l-espace">Vecteurs, droites et plans de l’espace</a>
+  <a href="/fiches/orthogonalite-et-produit-scalaire-dans-l-espace">Orthogonalité et produit scalaire dans l’espace</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Maths de spécialité · Première">
+  <h2>Fiches · Maths de spécialité · Première</h2>
+  <a href="/fiches/le-second-degre-premiere-maths">Le second degré</a>
+  <a href="/fiches/les-suites">Les suites</a>
+  <a href="/fiches/la-derivation">La dérivation</a>
+  <a href="/fiches/la-fonction-exponentielle-premiere-maths">La fonction exponentielle</a>
+  <a href="/fiches/la-trigonometrie-premiere-maths">La trigonométrie</a>
+  <a href="/fiches/le-produit-scalaire-et-la-geometrie-reperee">Le produit scalaire et la géométrie repérée</a>
+  <a href="/fiches/probabilites-conditionnelles-et-variables-aleatoires">Probabilités conditionnelles et variables aléatoires</a>
+  <a href="/fiches/l-algorithmique-en-python">L’algorithmique en Python</a>
+</nav>
+<nav class="voir" aria-label="Fiches · NSI · Première">
+  <h2>Fiches · NSI · Première</h2>
+  <a href="/fiches/representer-les-nombres-les-booleens-et-le-texte">Représenter les nombres, les booléens et le texte</a>
+  <a href="/fiches/tuples-listes-et-dictionnaires">Tuples, listes et dictionnaires</a>
+  <a href="/fiches/traiter-des-donnees-en-tables">Traiter des données en tables</a>
+  <a href="/fiches/l-homme-et-la-machine-sur-le-web">L’homme et la machine sur le Web</a>
+  <a href="/fiches/architecture-systeme-d-exploitation-et-reseaux">Architecture, système d’exploitation et réseaux</a>
+  <a href="/fiches/programmer-proprement-specifier-tester-corriger">Programmer proprement : spécifier, tester, corriger</a>
+  <a href="/fiches/parcours-tris-et-recherche-dichotomique">Parcours, tris et recherche dichotomique</a>
+  <a href="/fiches/algorithmes-gloutons-et-k-plus-proches-voisins">Algorithmes gloutons et k plus proches voisins</a>
+</nav>
+<nav class="voir" aria-label="Fiches · NSI · Terminale">
+  <h2>Fiches · NSI · Terminale</h2>
+  <a href="/fiches/la-representation-binaire-des-donnees">La représentation binaire des données</a>
+  <a href="/fiches/la-recursivite">La récursivité</a>
+  <a href="/fiches/la-programmation-orientee-objet">La programmation orientée objet</a>
+  <a href="/fiches/les-arbres-binaires-et-les-arbres-binaires-de-recherche">Les arbres binaires et les arbres binaires de recherche</a>
+  <a href="/fiches/les-graphes">Les graphes</a>
+  <a href="/fiches/les-bases-de-donnees-relationnelles-et-sql">Les bases de données relationnelles et SQL</a>
+  <a href="/fiches/les-reseaux-et-le-routage">Les réseaux et le routage</a>
+  <a href="/fiches/la-securisation-des-communications">La sécurisation des communications</a>
+  <a href="/fiches/les-structures-de-donnees-lineaires-listes-piles-files-dictionnaires">Les structures de données linéaires : listes, piles, files, dictionnaires</a>
+  <a href="/fiches/les-processus-et-l-ordonnancement">Les processus et l’ordonnancement</a>
+  <a href="/fiches/diviser-pour-regner-programmation-dynamique-recherche-textuelle">Diviser pour régner, programmation dynamique, recherche textuelle</a>
+  <a href="/fiches/calculabilite-paradigmes-et-mise-au-point">Calculabilité, paradigmes et mise au point</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Philosophie · Terminale">
+  <h2>Fiches · Philosophie · Terminale</h2>
+  <a href="/fiches/le-langage">Le langage</a>
+  <a href="/fiches/la-liberte-bac-philosophie">La liberté</a>
+  <a href="/fiches/l-inconscient">L’inconscient</a>
+  <a href="/fiches/le-bonheur">Le bonheur</a>
+  <a href="/fiches/le-devoir">Le devoir</a>
+  <a href="/fiches/la-science">La science</a>
+  <a href="/fiches/la-verite-bac-philosophie">La vérité</a>
+  <a href="/fiches/la-raison">La raison</a>
+  <a href="/fiches/l-art-bac-philosophie">L’art</a>
+  <a href="/fiches/la-conscience">La conscience</a>
+  <a href="/fiches/l-etat">L’État</a>
+  <a href="/fiches/la-justice-bac-philosophie">La justice</a>
+  <a href="/fiches/la-nature-bac-philosophie">La nature</a>
+  <a href="/fiches/la-religion-bac-philosophie">La religion</a>
+  <a href="/fiches/la-technique-bac-philosophie">La technique</a>
+  <a href="/fiches/le-temps">Le temps</a>
+  <a href="/fiches/le-travail">Le travail</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Philosophie · Terminale technologique">
+  <h2>Fiches · Philosophie · Terminale technologique</h2>
+  <a href="/fiches/l-art-bac-techno-philosophie">L’art</a>
+  <a href="/fiches/la-justice-bac-techno-philosophie">La justice</a>
+  <a href="/fiches/la-liberte-bac-techno-philosophie">La liberté</a>
+  <a href="/fiches/la-nature-bac-techno-philosophie">La nature</a>
+  <a href="/fiches/la-religion-bac-techno-philosophie">La religion</a>
+  <a href="/fiches/la-technique-bac-techno-philosophie">La technique</a>
+  <a href="/fiches/la-verite-bac-techno-philosophie">La vérité</a>
+  <a href="/fiches/le-programme-et-l-epreuve-de-la-voie-technologique">Le programme et l’épreuve de la voie technologique</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Physique-Chimie · Brevet">
+  <h2>Fiches · Physique-Chimie · Brevet</h2>
+  <a href="/fiches/les-etats-de-la-matiere-et-les-changements-d-etat">Les états de la matière et les changements d’état</a>
+  <a href="/fiches/la-masse-volumique-les-melanges-et-les-solutions">La masse volumique, les mélanges et les solutions</a>
+  <a href="/fiches/les-atomes-les-molecules-et-les-transformations-chimiques">Les atomes, les molécules et les transformations chimiques</a>
+  <a href="/fiches/les-acides-les-bases-et-le-ph">Les acides, les bases et le pH</a>
+  <a href="/fiches/le-circuit-electrique-en-serie-et-en-derivation">Le circuit électrique : en série et en dérivation</a>
+  <a href="/fiches/la-loi-d-ohm-la-puissance-et-l-energie-electriques">La loi d’Ohm, la puissance et l’énergie électriques</a>
+  <a href="/fiches/le-mouvement-et-la-vitesse">Le mouvement et la vitesse</a>
+  <a href="/fiches/les-forces-le-poids-et-la-gravitation">Les forces, le poids et la gravitation</a>
+  <a href="/fiches/l-energie-ses-formes-ses-conversions-sa-conservation">L’énergie : ses formes, ses conversions, sa conservation</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Physique-Chimie · Première">
+  <h2>Fiches · Physique-Chimie · Première</h2>
+  <a href="/fiches/quantite-de-matiere-oxydoreduction-et-avancement">Quantité de matière, oxydoréduction et avancement</a>
+  <a href="/fiches/les-dosages-spectrophotometrie-et-titrage">Les dosages : spectrophotométrie et titrage</a>
+  <a href="/fiches/lewis-geometrie-polarite-et-cohesion">Lewis, géométrie, polarité et cohésion</a>
+  <a href="/fiches/les-molecules-organiques-la-synthese-et-les-combustions">Les molécules organiques, la synthèse et les combustions</a>
+  <a href="/fiches/les-interactions-et-les-champs">Les interactions et les champs</a>
+  <a href="/fiches/les-fluides-au-repos-la-pression">Les fluides au repos : la pression</a>
+  <a href="/fiches/le-mouvement-et-la-deuxieme-loi-de-newton">Le mouvement et la deuxième loi de Newton</a>
+  <a href="/fiches/l-energie-electrique-puissance-effet-joule-et-rendement">L’énergie électrique : puissance, effet Joule et rendement</a>
+  <a href="/fiches/l-energie-mecanique-travail-energies-cinetique-et-potentielle">L’énergie mécanique : travail, énergies cinétique et potentielle</a>
+  <a href="/fiches/les-ondes-mecaniques-progressives">Les ondes mécaniques progressives</a>
+  <a href="/fiches/la-lumiere-lentilles-couleurs-et-photons">La lumière : lentilles, couleurs et photons</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Physique-Chimie · Seconde">
+  <h2>Fiches · Physique-Chimie · Seconde</h2>
+  <a href="/fiches/corps-purs-melanges-et-solutions">Corps purs, mélanges et solutions</a>
+  <a href="/fiches/l-atome-et-le-tableau-periodique">L’atome et le tableau périodique</a>
+  <a href="/fiches/les-molecules-et-la-quantite-de-matiere">Les molécules et la quantité de matière</a>
+  <a href="/fiches/les-transformations-physiques-chimiques-et-nucleaires">Les transformations physiques, chimiques et nucléaires</a>
+  <a href="/fiches/mouvement-et-interactions">Mouvement et interactions</a>
+  <a href="/fiches/le-son-et-la-lumiere">Le son et la lumière</a>
+  <a href="/fiches/les-signaux-electriques">Les signaux électriques</a>
+  <a href="/fiches/les-outils-unites-conversions-chiffres-significatifs">Les outils : unités, conversions, chiffres significatifs</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Physique-Chimie · Terminale">
+  <h2>Fiches · Physique-Chimie · Terminale</h2>
+  <a href="/fiches/les-acides-et-les-bases-ph-ka-et-pka">Les acides et les bases : pH, Ka et pKa</a>
+  <a href="/fiches/les-titrages-et-les-dosages">Les titrages et les dosages</a>
+  <a href="/fiches/le-sens-d-evolution-quotient-de-reaction-piles-et-electrolyse">Le sens d’évolution : quotient de réaction, piles et électrolyse</a>
+  <a href="/fiches/la-synthese-organique">La synthèse organique</a>
+  <a href="/fiches/la-cinetique-chimique">La cinétique chimique</a>
+  <a href="/fiches/la-decroissance-radioactive">La décroissance radioactive</a>
+  <a href="/fiches/la-diffraction-les-interferences-et-l-effet-doppler">La diffraction, les interférences et l’effet Doppler</a>
+  <a href="/fiches/la-lunette-astronomique-et-le-photon">La lunette astronomique et le photon</a>
+  <a href="/fiches/decrire-un-mouvement-position-vitesse-acceleration">Décrire un mouvement : position, vitesse, accélération</a>
+  <a href="/fiches/la-deuxieme-loi-de-newton-et-le-mouvement-dans-un-champ-uniforme">La deuxième loi de Newton et le mouvement dans un champ uniforme</a>
+  <a href="/fiches/les-satellites-et-les-lois-de-kepler">Les satellites et les lois de Kepler</a>
+  <a href="/fiches/le-condensateur-et-le-circuit-rc">Le condensateur et le circuit RC</a>
+  <a href="/fiches/l-energie-interne-et-les-transferts-thermiques">L’énergie interne et les transferts thermiques</a>
+  <a href="/fiches/la-pression-la-poussee-d-archimede-et-le-gaz-parfait">La pression, la poussée d’Archimède et le gaz parfait</a>
+  <a href="/fiches/l-ecoulement-d-un-fluide-le-debit-et-la-relation-de-bernoulli">L’écoulement d’un fluide : le débit et la relation de Bernoulli</a>
+  <a href="/fiches/les-mesures-et-les-incertitudes-bac-physique-chimie">Les mesures et les incertitudes</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Physique-chimie et mathématiques · Terminale STI2D">
+  <h2>Fiches · Physique-chimie et mathématiques · Terminale STI2D</h2>
+  <a href="/fiches/les-transferts-thermiques">Les transferts thermiques</a>
+  <a href="/fiches/les-mesures-et-les-incertitudes-bac-sti2d-physique-chimie-et">Les mesures et les incertitudes</a>
+  <a href="/fiches/les-equations-differentielles-y-ay-b">Les équations différentielles y′ = ay + b</a>
+  <a href="/fiches/l-etude-de-fonctions-exponentielle-et-logarithme">L’étude de fonctions : exponentielle et logarithme</a>
+  <a href="/fiches/le-calcul-integral-bac-sti2d-physique-chimie-et-mathematiques">Le calcul intégral</a>
+  <a href="/fiches/les-nombres-complexes">Les nombres complexes</a>
+  <a href="/fiches/l-energie-electrique-et-son-stockage">L’énergie électrique et son stockage</a>
+  <a href="/fiches/l-oxydoreduction-et-les-piles">L’oxydoréduction et les piles</a>
+  <a href="/fiches/les-ondes-electromagnetiques">Les ondes électromagnétiques</a>
+</nav>
+<nav class="voir" aria-label="Fiches · PSE · Bac pro">
+  <h2>Fiches · PSE · Bac pro</h2>
+  <a href="/fiches/la-pollution-et-le-changement-climatique">La pollution et le changement climatique</a>
+  <a href="/fiches/l-alimentation-et-la-sante">L’alimentation et la santé</a>
+  <a href="/fiches/les-risques-professionnels-bacpro-pse">Les risques professionnels</a>
+  <a href="/fiches/les-acteurs-de-la-prevention">Les acteurs de la prévention</a>
+</nav>
+<nav class="voir" aria-label="Fiches · PSE · CAP">
+  <h2>Fiches · PSE · CAP</h2>
+  <a href="/fiches/le-sommeil">Le sommeil</a>
+  <a href="/fiches/les-conduites-addictives">Les conduites addictives</a>
+  <a href="/fiches/les-risques-majeurs">Les risques majeurs</a>
+  <a href="/fiches/les-risques-professionnels-cap-pse">Les risques professionnels</a>
+  <a href="/fiches/porter-secours">Porter secours</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Sciences de gestion et numérique · Première">
+  <h2>Fiches · Sciences de gestion et numérique · Première</h2>
+  <a href="/fiches/l-individu-l-acteur-et-la-motivation">L’individu, l’acteur et la motivation</a>
+  <a href="/fiches/l-information-le-numerique-et-le-travail-collaboratif">L’information, le numérique et le travail collaboratif</a>
+  <a href="/fiches/la-creation-de-valeur-et-la-performance">La création de valeur et la performance</a>
+  <a href="/fiches/le-temps-et-le-risque-prevoir-emprunter-epargner">Le temps et le risque : prévoir, emprunter, épargner</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Sciences et techniques sanitaires et sociales · Terminale ST2S">
+  <h2>Fiches · Sciences et techniques sanitaires et sociales · Terminale ST2S</h2>
+  <a href="/fiches/le-systeme-de-sante-offre-de-soins-et-parcours">Le système de santé : offre de soins et parcours</a>
+  <a href="/fiches/la-sante-publique-et-la-prevention">La santé publique et la prévention</a>
+  <a href="/fiches/la-protection-sociale-et-les-politiques-sociales">La protection sociale et les politiques sociales</a>
+  <a href="/fiches/la-cohesion-sociale-et-l-inclusion">La cohésion sociale et l’inclusion</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Sciences et technologie · 6e">
+  <h2>Fiches · Sciences et technologie · 6e</h2>
+  <a href="/fiches/le-vivant-classer-se-nourrir-se-developper">Le vivant : classer, se nourrir, se développer</a>
+  <a href="/fiches/la-matiere-et-ses-etats">La matière et ses états</a>
+  <a href="/fiches/l-energie-le-mouvement-et-la-terre">L’énergie, le mouvement et la Terre</a>
+  <a href="/fiches/les-objets-techniques">Les objets techniques</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SES · Première">
+  <h2>Fiches · SES · Première</h2>
+  <a href="/fiches/le-marche-concurrentiel">Le marché concurrentiel</a>
+  <a href="/fiches/les-marches-imparfaitement-concurrentiels">Les marchés imparfaitement concurrentiels</a>
+  <a href="/fiches/les-defaillances-du-marche">Les défaillances du marché</a>
+  <a href="/fiches/le-financement-de-l-economie">Le financement de l’économie</a>
+  <a href="/fiches/la-monnaie-et-sa-creation">La monnaie et sa création</a>
+  <a href="/fiches/la-socialisation">La socialisation</a>
+  <a href="/fiches/les-liens-sociaux">Les liens sociaux</a>
+  <a href="/fiches/la-deviance-et-le-controle-social">La déviance et le contrôle social</a>
+  <a href="/fiches/l-opinion-publique-et-le-vote">L’opinion publique et le vote</a>
+  <a href="/fiches/les-risques-l-assurance-et-la-protection-sociale">Les risques, l’assurance et la protection sociale</a>
+  <a href="/fiches/l-entreprise-et-sa-gouvernance">L’entreprise et sa gouvernance</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SES · Seconde">
+  <h2>Fiches · SES · Seconde</h2>
+  <a href="/fiches/raisonner-en-sciences-economiques-et-sociales">Raisonner en sciences économiques et sociales</a>
+  <a href="/fiches/creer-et-mesurer-les-richesses">Créer et mesurer les richesses</a>
+  <a href="/fiches/comment-se-forment-les-prix-sur-un-marche">Comment se forment les prix sur un marché</a>
+  <a href="/fiches/devenir-un-acteur-social-la-socialisation">Devenir un acteur social : la socialisation</a>
+  <a href="/fiches/comment-s-organise-la-vie-politique">Comment s’organise la vie politique</a>
+  <a href="/fiches/diplome-emploi-et-salaire">Diplôme, emploi et salaire</a>
+  <a href="/fiches/les-outils-pourcentages-taux-de-variation-indices">Les outils : pourcentages, taux de variation, indices</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SES · Terminale">
+  <h2>Fiches · SES · Terminale</h2>
+  <a href="/fiches/les-sources-et-les-defis-de-la-croissance">Les sources et les défis de la croissance</a>
+  <a href="/fiches/le-commerce-international-et-la-mondialisation-de-la-production">Le commerce international et la mondialisation de la production</a>
+  <a href="/fiches/le-chomage-et-les-politiques-de-l-emploi">Le chômage et les politiques de l’emploi</a>
+  <a href="/fiches/les-crises-financieres-et-la-regulation-du-systeme-financier">Les crises financières et la régulation du système financier</a>
+  <a href="/fiches/les-politiques-economiques-dans-le-cadre-europeen">Les politiques économiques dans le cadre européen</a>
+  <a href="/fiches/la-structure-sociale-de-la-france">La structure sociale de la France</a>
+  <a href="/fiches/l-ecole-et-les-destins-individuels">L’école et les destins individuels</a>
+  <a href="/fiches/la-mobilite-sociale">La mobilité sociale</a>
+  <a href="/fiches/les-mutations-du-travail-et-de-l-emploi">Les mutations du travail et de l’emploi</a>
+  <a href="/fiches/l-engagement-politique">L’engagement politique</a>
+  <a href="/fiches/inegalites-et-justice-sociale">Inégalités et justice sociale</a>
+  <a href="/fiches/l-action-publique-pour-l-environnement">L’action publique pour l’environnement</a>
+  <a href="/fiches/les-savoir-faire-de-l-epreuve-calculer-et-lire">Les savoir-faire de l’épreuve : calculer et lire</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SNT · Seconde">
+  <h2>Fiches · SNT · Seconde</h2>
+  <a href="/fiches/internet">Internet</a>
+  <a href="/fiches/le-web">Le Web</a>
+  <a href="/fiches/les-reseaux-sociaux">Les réseaux sociaux</a>
+  <a href="/fiches/les-donnees-structurees-et-leur-traitement">Les données structurées et leur traitement</a>
+  <a href="/fiches/localisation-cartographie-et-mobilite">Localisation, cartographie et mobilité</a>
+  <a href="/fiches/informatique-embarquee-et-objets-connectes">Informatique embarquée et objets connectés</a>
+  <a href="/fiches/la-photographie-numerique">La photographie numérique</a>
+  <a href="/fiches/les-bases-de-python">Les bases de Python</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SVT · Brevet">
+  <h2>Fiches · SVT · Brevet</h2>
+  <a href="/fiches/meteo-et-climat">Météo et climat</a>
+  <a href="/fiches/l-effet-de-serre-et-le-changement-climatique">L’effet de serre et le changement climatique</a>
+  <a href="/fiches/les-seismes-les-volcans-et-la-tectonique-des-plaques">Les séismes, les volcans et la tectonique des plaques</a>
+  <a href="/fiches/l-alimentation-et-la-digestion">L’alimentation et la digestion</a>
+  <a href="/fiches/la-respiration-la-circulation-et-l-effort">La respiration, la circulation et l’effort</a>
+  <a href="/fiches/le-systeme-nerveux">Le système nerveux</a>
+  <a href="/fiches/la-puberte-et-la-reproduction">La puberté et la reproduction</a>
+  <a href="/fiches/les-micro-organismes-l-hygiene-et-les-antibiotiques">Les micro-organismes, l’hygiène et les antibiotiques</a>
+  <a href="/fiches/les-defenses-de-l-organisme-et-la-vaccination">Les défenses de l’organisme et la vaccination</a>
+  <a href="/fiches/les-cellules-les-chromosomes-et-les-genes">Les cellules, les chromosomes et les gènes</a>
+  <a href="/fiches/la-biodiversite-et-l-evolution">La biodiversité et l’évolution</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SVT · Première">
+  <h2>Fiches · SVT · Première</h2>
+  <a href="/fiches/la-replication-de-l-adn-et-la-mitose">La réplication de l’ADN et la mitose</a>
+  <a href="/fiches/les-mutations-et-la-variabilite-genetique">Les mutations et la variabilité génétique</a>
+  <a href="/fiches/du-gene-a-la-proteine">Du gène à la protéine</a>
+  <a href="/fiches/les-enzymes-des-catalyseurs-biologiques">Les enzymes, des catalyseurs biologiques</a>
+  <a href="/fiches/la-structure-du-globe-terrestre">La structure du globe terrestre</a>
+  <a href="/fiches/la-dynamique-de-la-lithosphere-dorsales-et-subduction">La dynamique de la lithosphère : dorsales et subduction</a>
+  <a href="/fiches/les-ecosystemes-et-leurs-services">Les écosystèmes et leurs services</a>
+  <a href="/fiches/variation-genetique-et-sante">Variation génétique et santé</a>
+  <a href="/fiches/le-systeme-immunitaire-et-la-vaccination">Le système immunitaire et la vaccination</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SVT · Seconde">
+  <h2>Fiches · SVT · Seconde</h2>
+  <a href="/fiches/la-cellule-unite-du-vivant">La cellule, unité du vivant</a>
+  <a href="/fiches/l-adn-support-de-l-information-genetique">L’ADN, support de l’information génétique</a>
+  <a href="/fiches/la-biodiversite-et-son-evolution-seconde-svt">La biodiversité et son évolution</a>
+  <a href="/fiches/erosion-sediments-et-sols">Érosion, sédiments et sols</a>
+  <a href="/fiches/les-agrosystemes-et-le-developpement-durable">Les agrosystèmes et le développement durable</a>
+  <a href="/fiches/procreation-et-sexualite-humaine">Procréation et sexualité humaine</a>
+  <a href="/fiches/les-micro-organismes-et-la-sante">Les micro-organismes et la santé</a>
+  <a href="/fiches/la-demarche-scientifique-et-les-documents">La démarche scientifique et les documents</a>
+</nav>
+<nav class="voir" aria-label="Fiches · SVT · Terminale">
+  <h2>Fiches · SVT · Terminale</h2>
+  <a href="/fiches/le-reflexe-myotatique-et-le-message-nerveux">Le réflexe myotatique et le message nerveux</a>
+  <a href="/fiches/le-mouvement-volontaire-et-le-cerveau">Le mouvement volontaire et le cerveau</a>
+  <a href="/fiches/la-contraction-musculaire-et-l-energie">La contraction musculaire et l’énergie</a>
+  <a href="/fiches/la-glycemie-et-sa-regulation">La glycémie et sa régulation</a>
+  <a href="/fiches/le-stress-aigu-et-le-stress-chronique">Le stress aigu et le stress chronique</a>
+  <a href="/fiches/reconstituer-les-climats-passes">Reconstituer les climats passés</a>
+  <a href="/fiches/les-mecanismes-du-climat-effet-de-serre-albedo-carbone">Les mécanismes du climat : effet de serre, albédo, carbone</a>
+  <a href="/fiches/le-rechauffement-actuel-causes-effets-actions">Le réchauffement actuel : causes, effets, actions</a>
+  <a href="/fiches/dater-les-roches-chronologie-relative-et-absolue">Dater les roches : chronologie relative et absolue</a>
+  <a href="/fiches/les-traces-des-chaines-de-montagnes">Les traces des chaînes de montagnes</a>
+  <a href="/fiches/le-brassage-genetique-meiose-et-fecondation">Le brassage génétique : méiose et fécondation</a>
+  <a href="/fiches/l-evolution-des-genomes-dans-les-populations">L’évolution des génomes dans les populations</a>
+  <a href="/fiches/transferts-de-genes-endosymbioses-et-autres-sources-de-diversite">Transferts de gènes, endosymbioses et autres sources de diversité</a>
+  <a href="/fiches/de-la-plante-sauvage-a-la-plante-domestiquee">De la plante sauvage à la plante domestiquée</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Technologie · Brevet">
+  <h2>Fiches · Technologie · Brevet</h2>
+  <a href="/fiches/le-besoin-les-fonctions-et-le-cahier-des-charges">Le besoin, les fonctions et le cahier des charges</a>
+  <a href="/fiches/de-l-idee-au-prototype-representer-et-tester">De l’idée au prototype : représenter et tester</a>
+  <a href="/fiches/la-chaine-d-energie">La chaîne d’énergie</a>
+  <a href="/fiches/la-chaine-d-information-et-les-reseaux">La chaîne d’information et les réseaux</a>
+  <a href="/fiches/les-materiaux-et-leur-choix">Les matériaux et leur choix</a>
+  <a href="/fiches/programmer-un-objet-algorithme-et-algorigramme">Programmer un objet : algorithme et algorigramme</a>
+</nav>
+<nav class="voir" aria-label="Fiches · Théâtre · Terminale">
+  <h2>Fiches · Théâtre · Terminale</h2>
+  <a href="/fiches/analyser-une-captation">Analyser une captation</a>
+  <a href="/fiches/le-langage-de-la-scene">Le langage de la scène</a>
+  <a href="/fiches/la-comedie-et-le-vaudeville">La comédie et le vaudeville</a>
+  <a href="/fiches/le-projet-de-mise-en-scene">Le projet de mise en scène</a>
+  <a href="/fiches/les-grandes-conceptions-de-la-mise-en-scene">Les grandes conceptions de la mise en scène</a>
+  <a href="/fiches/la-methode-de-l-epreuve-ecrite-bac-theatre">La méthode de l’épreuve écrite</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Allemand">
+  <h2>Méthodes · Allemand</h2>
+  <a href="/methodes/placer-le-verbe">Placer le verbe</a>
+  <a href="/methodes/choisir-le-bon-cas">Choisir le bon cas</a>
+  <a href="/methodes/comprendre-un-document-en-allemand">Comprendre un document en allemand</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Anglais">
+  <h2>Méthodes · Anglais</h2>
+  <a href="/methodes/choisir-entre-preterit-et-present-perfect">Choisir entre prétérit et present perfect</a>
+  <a href="/methodes/poser-une-question">Poser une question</a>
+  <a href="/methodes/comprendre-un-document-ecrit">Comprendre un document écrit</a>
+  <a href="/methodes/rediger-un-texte-en-anglais">Rédiger un texte en anglais</a>
+  <a href="/methodes/prendre-la-parole-en-continu">Prendre la parole en continu</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Anglais · CAP">
+  <h2>Méthodes · Anglais · CAP</h2>
+  <a href="/methodes/comprendre-un-document">Comprendre un document</a>
+  <a href="/methodes/ecrire-quelques-phrases">Écrire quelques phrases</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Arts plastiques · Terminale">
+  <h2>Méthodes · Arts plastiques · Terminale</h2>
+  <a href="/methodes/analyser-une-oeuvre-du-corpus">Analyser une œuvre du corpus</a>
+  <a href="/methodes/rediger-une-note-d-intention">Rédiger une note d'intention</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Biologie-écologie · Terminale">
+  <h2>Méthodes · Biologie-écologie · Terminale</h2>
+  <a href="/methodes/exploiter-un-dossier-de-documents">Exploiter un dossier de documents</a>
+  <a href="/methodes/rediger-une-reponse-argumentee">Rédiger une réponse argumentée</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Chimie, biologie et physiopathologie humaines · Terminale ST2S">
+  <h2>Méthodes · Chimie, biologie et physiopathologie humaines · Terminale ST2S</h2>
+  <a href="/methodes/exploiter-un-document-medical">Exploiter un document médical</a>
+  <a href="/methodes/expliquer-un-mecanisme-physiopathologique">Expliquer un mécanisme physiopathologique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Droit et économie · Terminale STMG">
+  <h2>Méthodes · Droit et économie · Terminale STMG</h2>
+  <a href="/methodes/mener-un-raisonnement-juridique">Mener un raisonnement juridique</a>
+  <a href="/methodes/argumenter-a-partir-de-documents">Argumenter à partir de documents</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Économie-droit · Bac pro">
+  <h2>Méthodes · Économie-droit · Bac pro</h2>
+  <a href="/methodes/qualifier-juridiquement-une-situation">Qualifier juridiquement une situation</a>
+  <a href="/methodes/exploiter-un-document-economique">Exploiter un document économique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · EMC">
+  <h2>Méthodes · EMC</h2>
+  <a href="/methodes/argumenter-dans-un-debat">Argumenter dans un débat</a>
+  <a href="/methodes/analyser-une-situation-avec-les-valeurs-de-la-republique">Analyser une situation avec les valeurs de la République</a>
+  <a href="/methodes/verifier-une-information">Vérifier une information</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Espagnol">
+  <h2>Méthodes · Espagnol</h2>
+  <a href="/methodes/choisir-entre-ser-et-estar">Choisir entre ser et estar</a>
+  <a href="/methodes/choisir-entre-passe-simple-et-imparfait">Choisir entre passé simple et imparfait</a>
+  <a href="/methodes/comprendre-un-document-en-espagnol">Comprendre un document en espagnol</a>
+  <a href="/methodes/s-exprimer-a-l-ecrit-en-espagnol">S’exprimer à l’écrit en espagnol</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Français · Bac pro">
+  <h2>Méthodes · Français · Bac pro</h2>
+  <a href="/methodes/repondre-aux-questions-sur-un-corpus">Répondre aux questions sur un corpus</a>
+  <a href="/methodes/reussir-la-production-ecrite">Réussir la production écrite</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Français · Brevet">
+  <h2>Méthodes · Français · Brevet</h2>
+  <a href="/methodes/reussir-une-reecriture">Réussir une réécriture</a>
+  <a href="/methodes/construire-sa-redaction">Construire sa rédaction</a>
+  <a href="/methodes/justifier-par-une-citation">Justifier par une citation</a>
+  <a href="/methodes/analyser-un-procede-d-ecriture">Analyser un procédé d’écriture</a>
+  <a href="/methodes/relier-le-texte-et-l-image">Relier le texte et l’image</a>
+  <a href="/methodes/trouver-la-nature-et-la-fonction-d-un-mot">Trouver la nature et la fonction d’un mot</a>
+  <a href="/methodes/reussir-la-dictee">Réussir la dictée</a>
+  <a href="/methodes/reussir-le-sujet-d-imagination">Réussir le sujet d’imagination</a>
+  <a href="/methodes/reussir-le-sujet-de-reflexion">Réussir le sujet de réflexion</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Français · CAP">
+  <h2>Méthodes · Français · CAP</h2>
+  <a href="/methodes/repondre-a-une-question-sur-un-texte">Répondre à une question sur un texte</a>
+  <a href="/methodes/reussir-l-ecrit-du-cap">Réussir l'écrit du CAP</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Français · Première">
+  <h2>Méthodes · Français · Première</h2>
+  <a href="/methodes/trouver-une-problematique">Trouver une problématique</a>
+  <a href="/methodes/lire-le-texte-et-relever-les-procedes">Lire le texte et relever les procédés</a>
+  <a href="/methodes/construire-le-plan-du-commentaire">Construire le plan du commentaire</a>
+  <a href="/methodes/rediger-un-paragraphe-d-analyse">Rédiger un paragraphe d’analyse</a>
+  <a href="/methodes/l-introduction-et-la-conclusion-du-commentaire">L’introduction et la conclusion du commentaire</a>
+  <a href="/methodes/analyser-le-sujet-de-dissertation">Analyser le sujet de dissertation</a>
+  <a href="/methodes/construire-le-plan-de-la-dissertation-anticipees-francais-ecrit">Construire le plan de la dissertation</a>
+  <a href="/methodes/choisir-et-exploiter-ses-exemples">Choisir et exploiter ses exemples</a>
+  <a href="/methodes/contracter-un-texte-voie-technologique">Contracter un texte (voie technologique)</a>
+  <a href="/methodes/ecrire-l-essai-voie-technologique">Écrire l’essai (voie technologique)</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Français · Seconde">
+  <h2>Méthodes · Français · Seconde</h2>
+  <a href="/methodes/analyser-la-versification-d-un-poeme">Analyser la versification d’un poème</a>
+  <a href="/methodes/rediger-un-paragraphe-argumente-seconde-francais">Rédiger un paragraphe argumenté</a>
+  <a href="/methodes/identifier-le-point-de-vue-du-narrateur">Identifier le point de vue du narrateur</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · HGGSP · Première">
+  <h2>Méthodes · HGGSP · Première</h2>
+  <a href="/methodes/construire-une-dissertation-en-hggsp">Construire une dissertation en HGGSP</a>
+  <a href="/methodes/realiser-une-etude-critique-de-document">Réaliser une étude critique de document</a>
+  <a href="/methodes/analyser-une-carte-en-geopolitique">Analyser une carte en géopolitique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · HGGSP · Terminale">
+  <h2>Méthodes · HGGSP · Terminale</h2>
+  <a href="/methodes/choisir-ses-exemples">Choisir ses exemples</a>
+  <a href="/methodes/rediger-une-introduction">Rédiger une introduction</a>
+  <a href="/methodes/analyser-un-sujet-de-dissertation">Analyser un sujet de dissertation</a>
+  <a href="/methodes/construire-le-plan">Construire le plan</a>
+  <a href="/methodes/rediger-la-conclusion">Rédiger la conclusion</a>
+  <a href="/methodes/reussir-l-etude-critique-de-documents">Réussir l’étude critique de documents</a>
+  <a href="/methodes/porter-un-regard-critique-sur-un-document">Porter un regard critique sur un document</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Histoire-Géo · Bac pro">
+  <h2>Méthodes · Histoire-Géo · Bac pro</h2>
+  <a href="/methodes/analyser-un-document-bacpro-histoire-geo">Analyser un document</a>
+  <a href="/methodes/reussir-une-carte-ou-un-schema">Réussir une carte ou un schéma</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Histoire-Géo · Brevet">
+  <h2>Méthodes · Histoire-Géo · Brevet</h2>
+  <a href="/methodes/reussir-un-developpement-construit">Réussir un développement construit</a>
+  <a href="/methodes/apprendre-ses-reperes">Apprendre ses repères</a>
+  <a href="/methodes/analyser-un-document-historique-brevet-histoire-geo">Analyser un document historique</a>
+  <a href="/methodes/analyser-des-documents-en-geographie">Analyser des documents en géographie</a>
+  <a href="/methodes/completer-un-croquis-ou-une-carte">Compléter un croquis ou une carte</a>
+  <a href="/methodes/repondre-a-une-situation-d-emc">Répondre à une situation d’EMC</a>
+  <a href="/methodes/situer-un-evenement-sur-une-frise">Situer un événement sur une frise</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Histoire-Géo · Première">
+  <h2>Méthodes · Histoire-Géo · Première</h2>
+  <a href="/methodes/repondre-a-une-question-problematisee-premiere-histoire-geo">Répondre à une question problématisée</a>
+  <a href="/methodes/analyser-un-document-historique-premiere-histoire-geo">Analyser un document historique</a>
+  <a href="/methodes/realiser-un-croquis-de-geographie-premiere-histoire-geo">Réaliser un croquis de géographie</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Histoire-Géo · Seconde">
+  <h2>Méthodes · Histoire-Géo · Seconde</h2>
+  <a href="/methodes/analyser-un-document-seconde-histoire-geo">Analyser un document</a>
+  <a href="/methodes/repondre-a-une-question-problematisee-seconde-histoire-geo">Répondre à une question problématisée</a>
+  <a href="/methodes/realiser-un-croquis">Réaliser un croquis</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Histoire-Géo · Terminale">
+  <h2>Méthodes · Histoire-Géo · Terminale</h2>
+  <a href="/methodes/repondre-a-une-question-problematisee-terminale-histoire-geo">Répondre à une question problématisée</a>
+  <a href="/methodes/analyser-un-document-historique-terminale-histoire-geo">Analyser un document historique</a>
+  <a href="/methodes/realiser-un-croquis-de-geographie-terminale-histoire-geo">Réaliser un croquis de géographie</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · HLP · Première">
+  <h2>Méthodes · HLP · Première</h2>
+  <a href="/methodes/repondre-a-la-question-d-interpretation-litteraire">Répondre à la question d’interprétation littéraire</a>
+  <a href="/methodes/ecrire-l-essai-philosophique">Écrire l’essai philosophique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · HLP · Terminale">
+  <h2>Méthodes · HLP · Terminale</h2>
+  <a href="/methodes/interpreter-un-texte">Interpréter un texte</a>
+  <a href="/methodes/construire-un-essai">Construire un essai</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Ingénierie, innovation et développement durable · Terminale STI2D">
+  <h2>Méthodes · Ingénierie, innovation et développement durable · Terminale STI2D</h2>
+  <a href="/methodes/trouver-une-donnee-dans-le-dossier">Trouver une donnée dans le dossier</a>
+  <a href="/methodes/justifier-un-choix-par-un-calcul">Justifier un choix par un calcul</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Italien">
+  <h2>Méthodes · Italien</h2>
+  <a href="/methodes/choisir-avere-ou-essere-au-passe-compose">Choisir avere ou essere au passé composé</a>
+  <a href="/methodes/comprendre-et-s-exprimer-en-italien">Comprendre et s’exprimer en italien</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · LLCA · Terminale">
+  <h2>Méthodes · LLCA · Terminale</h2>
+  <a href="/methodes/traduire-avec-les-notes">Traduire avec les notes</a>
+  <a href="/methodes/construire-l-essai-sur-corpus">Construire l'essai sur corpus</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · LLCER · Première">
+  <h2>Méthodes · LLCER · Première</h2>
+  <a href="/methodes/analyser-un-extrait-litteraire-en-anglais">Analyser un extrait littéraire en anglais</a>
+  <a href="/methodes/rediger-un-commentaire-ou-un-essai-en-anglais">Rédiger un commentaire ou un essai en anglais</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · LLCER · Terminale">
+  <h2>Méthodes · LLCER · Terminale</h2>
+  <a href="/methodes/construire-la-synthese">Construire la synthèse</a>
+  <a href="/methodes/traduire-un-passage-litteraire">Traduire un passage littéraire</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Management, sciences de gestion et numérique · Terminale STMG">
+  <h2>Méthodes · Management, sciences de gestion et numérique · Terminale STMG</h2>
+  <a href="/methodes/caracteriser-l-organisation">Caractériser l'organisation</a>
+  <a href="/methodes/prouver-avec-un-chiffre">Prouver avec un chiffre</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Mathématiques · Brevet">
+  <h2>Méthodes · Mathématiques · Brevet</h2>
+  <a href="/methodes/rediger-pythagore">Rédiger Pythagore</a>
+  <a href="/methodes/resoudre-une-equation-brevet-maths">Résoudre une équation</a>
+  <a href="/methodes/rediger-thales">Rédiger Thalès</a>
+  <a href="/methodes/calculer-un-angle-avec-la-trigonometrie">Calculer un angle avec la trigonométrie</a>
+  <a href="/methodes/calculer-une-probabilite-brevet-maths">Calculer une probabilité</a>
+  <a href="/methodes/image-et-antecedent-d-une-fonction">Image et antécédent d’une fonction</a>
+  <a href="/methodes/ecrire-une-formule-de-tableur">Écrire une formule de tableur</a>
+  <a href="/methodes/calculer-un-volume">Calculer un volume</a>
+  <a href="/methodes/appliquer-un-pourcentage">Appliquer un pourcentage</a>
+  <a href="/methodes/lire-un-programme-scratch">Lire un programme Scratch</a>
+  <a href="/methodes/developper-et-factoriser">Développer et factoriser</a>
+  <a href="/methodes/moyenne-mediane-et-etendue">Moyenne, médiane et étendue</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Mathématiques · CAP">
+  <h2>Méthodes · Mathématiques · CAP</h2>
+  <a href="/methodes/calculer-un-pourcentage">Calculer un pourcentage</a>
+  <a href="/methodes/lire-un-graphique-cap-maths">Lire un graphique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Mathématiques · Première">
+  <h2>Méthodes · Mathématiques · Première</h2>
+  <a href="/methodes/passer-d-un-pourcentage-a-un-coefficient">Passer d'un pourcentage à un coefficient</a>
+  <a href="/methodes/montrer-qu-une-suite-est-geometrique">Montrer qu'une suite est géométrique</a>
+  <a href="/methodes/etudier-les-variations-avec-la-derivee">Étudier les variations avec la dérivée</a>
+  <a href="/methodes/enchainer-deux-evolutions">Enchaîner deux évolutions</a>
+  <a href="/methodes/compter-les-cas">Compter les cas</a>
+  <a href="/methodes/arithmetique-ou-geometrique">Arithmétique ou géométrique ?</a>
+  <a href="/methodes/un-maximum-avec-la-derivee">Un maximum avec la dérivée</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Mathématiques · Seconde">
+  <h2>Méthodes · Mathématiques · Seconde</h2>
+  <a href="/methodes/resoudre-une-equation-seconde-maths">Résoudre une équation</a>
+  <a href="/methodes/resoudre-une-inequation-avec-un-tableau-de-signes">Résoudre une inéquation avec un tableau de signes</a>
+  <a href="/methodes/lire-un-graphique-de-fonction">Lire un graphique de fonction</a>
+  <a href="/methodes/montrer-que-deux-vecteurs-sont-colineaires">Montrer que deux vecteurs sont colinéaires</a>
+  <a href="/methodes/calculer-une-probabilite-seconde-maths">Calculer une probabilité</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Mathématiques · Terminale">
+  <h2>Méthodes · Mathématiques · Terminale</h2>
+  <a href="/methodes/rediger-une-recurrence">Rédiger une récurrence</a>
+  <a href="/methodes/deriver-un-produit-avec-l-exponentielle">Dériver un produit avec l'exponentielle</a>
+  <a href="/methodes/montrer-qu-une-suite-converge">Montrer qu’une suite converge</a>
+  <a href="/methodes/reconnaitre-et-utiliser-une-loi-binomiale">Reconnaître et utiliser une loi binomiale</a>
+  <a href="/methodes/probabilites-conditionnelles-avec-un-arbre">Probabilités conditionnelles avec un arbre</a>
+  <a href="/methodes/equation-cartesienne-d-un-plan">Équation cartésienne d’un plan</a>
+  <a href="/methodes/intersection-d-une-droite-et-d-un-plan">Intersection d’une droite et d’un plan</a>
+  <a href="/methodes/calculer-une-integrale">Calculer une intégrale</a>
+  <a href="/methodes/etudier-la-convexite">Étudier la convexité</a>
+  <a href="/methodes/resoudre-avec-le-logarithme">Résoudre avec le logarithme</a>
+  <a href="/methodes/prouver-qu-une-equation-a-une-unique-solution">Prouver qu’une équation a une unique solution</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Maths de spécialité · Première">
+  <h2>Méthodes · Maths de spécialité · Première</h2>
+  <a href="/methodes/etudier-le-signe-d-un-trinome">Étudier le signe d’un trinôme</a>
+  <a href="/methodes/calculer-un-produit-scalaire">Calculer un produit scalaire</a>
+  <a href="/methodes/utiliser-un-arbre-de-probabilites">Utiliser un arbre de probabilités</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · NSI · Première">
+  <h2>Méthodes · NSI · Première</h2>
+  <a href="/methodes/convertir-entre-binaire-decimal-et-hexadecimal">Convertir entre binaire, décimal et hexadécimal</a>
+  <a href="/methodes/tester-une-fonction">Tester une fonction</a>
+  <a href="/methodes/ecrire-une-recherche-dichotomique">Écrire une recherche dichotomique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · NSI · Terminale">
+  <h2>Méthodes · NSI · Terminale</h2>
+  <a href="/methodes/ecrire-une-fonction-recursive">Écrire une fonction récursive</a>
+  <a href="/methodes/ecrire-une-requete-sql">Écrire une requête SQL</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Philosophie · Terminale">
+  <h2>Méthodes · Philosophie · Terminale</h2>
+  <a href="/methodes/analyser-un-sujet">Analyser un sujet</a>
+  <a href="/methodes/construire-une-problematique">Construire une problématique</a>
+  <a href="/methodes/construire-le-plan-de-la-dissertation-bac-philosophie">Construire le plan de la dissertation</a>
+  <a href="/methodes/un-argument-une-idee-un-exemple-une-reference">Un argument : une idée, un exemple, une référence</a>
+  <a href="/methodes/l-introduction-de-la-dissertation">L’introduction de la dissertation</a>
+  <a href="/methodes/comprendre-un-texte-these-probleme-etapes">Comprendre un texte : thèse, problème, étapes</a>
+  <a href="/methodes/expliquer-le-texte-pas-a-pas">Expliquer le texte pas à pas</a>
+  <a href="/methodes/l-introduction-et-la-conclusion-de-l-explication">L’introduction et la conclusion de l’explication</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Philosophie · Terminale technologique">
+  <h2>Méthodes · Philosophie · Terminale technologique</h2>
+  <a href="/methodes/construire-ta-dissertation">Construire ta dissertation</a>
+  <a href="/methodes/repondre-aux-questions-guidees">Répondre aux questions guidées</a>
+  <a href="/methodes/analyser-le-sujet-et-trouver-le-probleme">Analyser le sujet et trouver le problème</a>
+  <a href="/methodes/argumenter-une-idee-un-exemple">Argumenter : une idée, un exemple</a>
+  <a href="/methodes/l-explication-guidee-analyse-synthese-commentaire">L’explication guidée : analyse, synthèse, commentaire</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Physique-Chimie · Brevet">
+  <h2>Méthodes · Physique-Chimie · Brevet</h2>
+  <a href="/methodes/calculer-une-vitesse-sans-erreur-d-unite">Calculer une vitesse sans erreur d'unité</a>
+  <a href="/methodes/utiliser-la-masse-volumique">Utiliser la masse volumique</a>
+  <a href="/methodes/calculer-une-energie-cinetique">Calculer une énergie cinétique</a>
+  <a href="/methodes/calculer-une-energie-electrique">Calculer une énergie électrique</a>
+  <a href="/methodes/ecrire-une-transformation-chimique">Écrire une transformation chimique</a>
+  <a href="/methodes/utiliser-la-loi-d-ohm">Utiliser la loi d’Ohm</a>
+  <a href="/methodes/distinguer-masse-et-poids">Distinguer masse et poids</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Physique-Chimie · Première">
+  <h2>Méthodes · Physique-Chimie · Première</h2>
+  <a href="/methodes/construire-un-tableau-d-avancement">Construire un tableau d’avancement</a>
+  <a href="/methodes/exploiter-l-equivalence-d-un-titrage-premiere-physique-chimie">Exploiter l’équivalence d’un titrage</a>
+  <a href="/methodes/relier-les-forces-a-la-variation-de-vitesse">Relier les forces à la variation de vitesse</a>
+  <a href="/methodes/faire-un-bilan-d-energie-mecanique">Faire un bilan d’énergie mécanique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Physique-Chimie · Seconde">
+  <h2>Méthodes · Physique-Chimie · Seconde</h2>
+  <a href="/methodes/rediger-la-resolution-d-un-exercice">Rédiger la résolution d’un exercice</a>
+  <a href="/methodes/exploiter-un-graphique">Exploiter un graphique</a>
+  <a href="/methodes/ajuster-une-equation-de-reaction">Ajuster une équation de réaction</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Physique-Chimie · Terminale">
+  <h2>Méthodes · Physique-Chimie · Terminale</h2>
+  <a href="/methodes/appliquer-la-deuxieme-loi-de-newton">Appliquer la deuxième loi de Newton</a>
+  <a href="/methodes/exploiter-l-equivalence-d-un-titrage-bac-physique-chimie">Exploiter l'équivalence d'un titrage</a>
+  <a href="/methodes/etablir-les-equations-horaires-d-un-mouvement">Établir les équations horaires d’un mouvement</a>
+  <a href="/methodes/utiliser-la-conservation-de-l-energie-mecanique">Utiliser la conservation de l’énergie mécanique</a>
+  <a href="/methodes/utiliser-le-temps-de-demi-reaction">Utiliser le temps de demi-réaction</a>
+  <a href="/methodes/lire-un-diagramme-de-predominance">Lire un diagramme de prédominance</a>
+  <a href="/methodes/trouver-le-reactif-limitant">Trouver le réactif limitant</a>
+  <a href="/methodes/comparer-une-mesure-a-une-valeur-de-reference">Comparer une mesure à une valeur de référence</a>
+  <a href="/methodes/exploiter-la-diffraction">Exploiter la diffraction</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Physique-chimie et mathématiques · Terminale STI2D">
+  <h2>Méthodes · Physique-chimie et mathématiques · Terminale STI2D</h2>
+  <a href="/methodes/resoudre-y-ay-b">Résoudre y' = ay + b</a>
+  <a href="/methodes/calculer-avec-les-unites">Calculer avec les unités</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · PSE · Bac pro">
+  <h2>Méthodes · PSE · Bac pro</h2>
+  <a href="/methodes/analyser-une-situation-de-travail">Analyser une situation de travail</a>
+  <a href="/methodes/proposer-des-mesures-de-prevention-bacpro-pse">Proposer des mesures de prévention</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · PSE · CAP">
+  <h2>Méthodes · PSE · CAP</h2>
+  <a href="/methodes/analyser-une-situation-a-risque">Analyser une situation à risque</a>
+  <a href="/methodes/proposer-des-mesures-de-prevention-cap-pse">Proposer des mesures de prévention</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Sciences et techniques sanitaires et sociales · Terminale ST2S">
+  <h2>Méthodes · Sciences et techniques sanitaires et sociales · Terminale ST2S</h2>
+  <a href="/methodes/exploiter-un-dossier-documentaire">Exploiter un dossier documentaire</a>
+  <a href="/methodes/construire-une-reponse-argumentee">Construire une réponse argumentée</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SES · Première">
+  <h2>Méthodes · SES · Première</h2>
+  <a href="/methodes/deplacer-une-courbe-d-offre-ou-de-demande">Déplacer une courbe d’offre ou de demande</a>
+  <a href="/methodes/expliquer-la-creation-monetaire">Expliquer la création monétaire</a>
+  <a href="/methodes/lire-un-sondage">Lire un sondage</a>
+  <a href="/methodes/distinguer-assurance-et-assistance">Distinguer assurance et assistance</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SES · Seconde">
+  <h2>Méthodes · SES · Seconde</h2>
+  <a href="/methodes/calculer-et-lire-un-taux-de-variation">Calculer et lire un taux de variation</a>
+  <a href="/methodes/construire-un-paragraphe-argumente">Construire un paragraphe argumenté</a>
+  <a href="/methodes/lire-un-document-statistique">Lire un document statistique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SES · Terminale">
+  <h2>Méthodes · SES · Terminale</h2>
+  <a href="/methodes/expliquer-un-mecanisme">Expliquer un mécanisme</a>
+  <a href="/methodes/construire-un-plan-de-dissertation">Construire un plan de dissertation</a>
+  <a href="/methodes/reussir-la-mobilisation-des-connaissances">Réussir la mobilisation des connaissances</a>
+  <a href="/methodes/calculer-un-taux-de-variation">Calculer un taux de variation</a>
+  <a href="/methodes/lire-un-indice-et-une-part">Lire un indice et une part</a>
+  <a href="/methodes/construire-le-raisonnement-sur-dossier">Construire le raisonnement sur dossier</a>
+  <a href="/methodes/rediger-un-paragraphe-argumente-bac-ses">Rédiger un paragraphe argumenté</a>
+  <a href="/methodes/utiliser-le-dossier-documentaire">Utiliser le dossier documentaire</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SNT · Seconde">
+  <h2>Méthodes · SNT · Seconde</h2>
+  <a href="/methodes/suivre-un-programme-a-la-main">Suivre un programme à la main</a>
+  <a href="/methodes/calculer-la-taille-d-une-image">Calculer la taille d’une image</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SVT · Brevet">
+  <h2>Méthodes · SVT · Brevet</h2>
+  <a href="/methodes/exploiter-des-donnees-chiffrees">Exploiter des données chiffrées</a>
+  <a href="/methodes/rediger-une-explication-scientifique">Rédiger une explication scientifique</a>
+  <a href="/methodes/lire-un-graphique-brevet-svt">Lire un graphique</a>
+  <a href="/methodes/comparer-avec-un-temoin">Comparer avec un témoin</a>
+  <a href="/methodes/repondre-avec-plusieurs-documents">Répondre avec plusieurs documents</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SVT · Première">
+  <h2>Méthodes · SVT · Première</h2>
+  <a href="/methodes/passer-de-l-adn-a-la-proteine">Passer de l’ADN à la protéine</a>
+  <a href="/methodes/identifier-une-mutation-et-ses-consequences">Identifier une mutation et ses conséquences</a>
+  <a href="/methodes/interpreter-une-courbe-d-activite-enzymatique">Interpréter une courbe d’activité enzymatique</a>
+  <a href="/methodes/exploiter-des-donnees-sismiques">Exploiter des données sismiques</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SVT · Seconde">
+  <h2>Méthodes · SVT · Seconde</h2>
+  <a href="/methodes/exploiter-un-document-scientifique">Exploiter un document scientifique</a>
+  <a href="/methodes/concevoir-une-experience">Concevoir une expérience</a>
+  <a href="/methodes/realiser-un-dessin-d-observation">Réaliser un dessin d’observation</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · SVT · Terminale">
+  <h2>Méthodes · SVT · Terminale</h2>
+  <a href="/methodes/reussir-une-synthese">Réussir une synthèse</a>
+  <a href="/methodes/raisonner-sur-une-experience">Raisonner sur une expérience</a>
+  <a href="/methodes/interpreter-un-croisement-test">Interpréter un croisement test</a>
+  <a href="/methodes/dater-par-la-radiochronologie">Dater par la radiochronologie</a>
+  <a href="/methodes/dater-de-facon-relative">Dater de façon relative</a>
+  <a href="/methodes/etablir-une-parente-par-les-sequences">Établir une parenté par les séquences</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Technologie · Brevet">
+  <h2>Méthodes · Technologie · Brevet</h2>
+  <a href="/methodes/decrire-une-chaine-d-information">Décrire une chaîne d'information</a>
+  <a href="/methodes/lire-un-algorithme">Lire un algorithme</a>
+  <a href="/methodes/completer-un-algorigramme">Compléter un algorigramme</a>
+  <a href="/methodes/justifier-un-choix-technique">Justifier un choix technique</a>
+</nav>
+<nav class="voir" aria-label="Méthodes · Théâtre · Terminale">
+  <h2>Méthodes · Théâtre · Terminale</h2>
+  <a href="/methodes/analyser-une-captation">Analyser une captation</a>
+  <a href="/methodes/presenter-un-projet-de-mise-en-scene">Présenter un projet de mise en scène</a>
+</nav>
+<footer class="site">
+  Coef : révisions et moyennes · <a href="mailto:coef.app.contact@gmail.com">coef.app.contact@gmail.com</a><br>
+  <a href="/confidentialite.html">Politique de confidentialité</a> · <a href="/conditions.html">Conditions d’utilisation</a> · <a href="/aide.html">Aide et contact</a><br>
+  Éditeur et directeur de la publication : Noé Guérin — contact : <a href="mailto:coef.app.contact@gmail.com">coef.app.contact@gmail.com</a>.<br>
+  Hébergeur du site : GitHub, Inc., 88 Colin P. Kelly Jr Street, San Francisco, CA 94107, États-Unis.
+</footer>
+</main>
+<script>
+if (/Android/i.test(navigator.userAgent)) document.getElementById('obtenir').href = '/android.html';
+</script>
+<script>
+(() => {
+  try {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || navigator.webdriver) return;
+    try {
+      const choix = new URLSearchParams(location.search).get('mesure');
+      if (choix === 'non') localStorage.setItem('coef.mesure.site', 'non');
+      if (choix === 'oui') localStorage.removeItem('coef.mesure.site');
+      if (localStorage.getItem('coef.mesure.site') === 'non') return;
+    } catch (e) { /* sans stockage, la visite compte comme avant */ }
+    if (/bot|crawl|spider|slurp|preview|headless|lighthouse|inspectiontool|facebookexternalhit|chatgpt-user|perplexity-user|google-read-aloud/i.test(navigator.userAgent)) return;
+    const page = '/fiches/';
+    const utm = new URLSearchParams(location.search).get('utm_source') || '';
+    let origine = utm.toLowerCase();
+    if (!origine && document.referrer) origine = new URL(document.referrer).hostname.toLowerCase();
+    const provenances = [
+      ['chatgpt', /chatgpt|openai/], ['perplexity', /perplexity/], ['copilot', /copilot/], ['gemini', /gemini/],
+      ['claude', /claude\.ai/], ['google', /google\./], ['bing', /bing\./], ['duckduckgo', /duckduckgo/],
+      ['ecosia', /ecosia/], ['qwant', /qwant/], ['yahoo', /yahoo/], ['instagram', /instagram/], ['tiktok', /tiktok/],
+      ['youtube', /youtube|youtu\.be/], ['snapchat', /snapchat/], ['facebook', /facebook|fb\.com/],
+      ['reddit', /reddit/], ['x', /(^|\.)x\.com$|twitter|(^|\.)t\.co$/], ['app-store', /apps\.apple\.com/],
+      ['coef', /coef-app\.github\.io/],
+    ];
+    const source = origine ? ((provenances.find(([, motif]) => motif.test(origine)) || ['autre'])[0]) : 'direct';
+    const envoyer = (fonction, corps) => fetch('https://mhwwczsawkikddqkvlir.supabase.co/rest/v1/rpc/' + fonction, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_4FvZEOa3m4OUUQaoT6QBwA_x6p_GJr9', Authorization: 'Bearer sb_publishable_4FvZEOa3m4OUUQaoT6QBwA_x6p_GJr9' },
+      body: JSON.stringify(corps),
+    }).catch(() => {});
+    envoyer('compter_visite_site', { p_page: page, p_source: source });
+    const telephone = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    const francais = /^fr\b/i.test(navigator.language || '');
+    envoyer('compter_evenements_site', { p_page: page, p_evenements: [telephone ? 'telephone' : 'ordinateur', francais ? 'francais' : 'autre_langue'] });
+    const deja = new Set();
+    const une = (evenement) => {
+      if (deja.has(evenement)) return;
+      deja.add(evenement);
+      envoyer('compter_evenements_site', { p_page: page, p_evenements: [evenement] });
+    };
+    document.addEventListener('click', (e) => {
+      const lien = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!lien) return;
+      if (/apps\.apple\.com/.test(lien.href)) une('app_store');
+      else if (/\/android\.html$/.test(lien.pathname) || /play\.google\.com/.test(lien.href)) une('android');
+    }, true);
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160) une('lu_en_entier');
+    }, { passive: true });
+  } catch (e) { /* une mesure qui échoue ne gêne jamais la page */ }
+})();
+</script>
+</body>
+</html>
