@@ -1,2 +1,0 @@
-var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="2f04a081-7207-4f1d-abe0-cd89934e050d",_sentryDebugIdIdentifier="sentry-dbid-2f04a081-7207-4f1d-abe0-cd89934e050d")}catch(e){}
-__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return u}});var t=r(d[0]),n=r(d[1]);function u(){return(0,n.jsx)(t.PageDocumentsEcole,{})}},766,[1199,7]);
