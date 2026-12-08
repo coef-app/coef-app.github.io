@@ -1277,7 +1277,7 @@ if (/Android/i.test(navigator.userAgent)) document.getElementById('obtenir').hre
       if (localStorage.getItem('coef.mesure.site') === 'non') return;
     } catch (e) { /* sans stockage, la visite compte comme avant */ }
     if (/bot|crawl|spider|slurp|preview|headless|lighthouse|inspectiontool|facebookexternalhit|chatgpt-user|perplexity-user|google-read-aloud/i.test(navigator.userAgent)) return;
-    const page = '/fiches/';
+    const page = '/liste-des-fiches.html';
     const utm = new URLSearchParams(location.search).get('utm_source') || '';
     let origine = utm.toLowerCase();
     if (!origine && document.referrer) origine = new URL(document.referrer).hostname.toLowerCase();
