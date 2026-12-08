@@ -31,11 +31,16 @@
     <meta name="color-scheme" content="light dark" />
     <!--
       L'icône de Coef dans l'onglet, que le rond d'une séance remplace le temps de la séance
-      (`src/site/seance.ts`). L'installation de Coef (le manifeste, le service worker) est retirée
-      le 23/11 (Noé : « on la fera plus tard ») : elle est dans l'historique, au commit e25923ff.
+      (`src/site/seance.ts`). Et Coef installé depuis Chrome ou Edge (23/11, retiré le jour même,
+      remis le 08/12) : le manifeste, et la couleur de la barre de la fenêtre, que `StylesDuSite`
+      règle ensuite sur le thème de Coef. Le service worker s'inscrit à côté du manifeste
+      (`src/site/installer.ts`) ; `scripts/site/exporter.mjs` réécrit ces adresses pour /app.
     -->
     <link rel="icon" type="image/png" sizes="32x32" href="/app/icones/coef-32.png" />
     <link rel="apple-touch-icon" href="/app/icones/coef-180.png" />
+    <link rel="manifest" href="/app/manifest.webmanifest" />
+    <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <!--
       L'aperçu d'un lien vers Coef sur ordinateur (04/12, Noé : « Le truc, l'image sur le web. Fais-le. ») : la
       tuile de cahier, servie à la racine du site (`scripts/site/apercus.mjs`, qui pose le même bloc sur les autres
@@ -82,6 +87,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/__common-a964afbc30bc2a32608b69811a9f95e1.js" defer></script><script src="/app/_expo/static/js/web/index-f563595f1115d15d983da71c6e94da6d.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-51770c50182e2952e1012e1f515f34c2.js" defer></script>
 </body>
 </html>
