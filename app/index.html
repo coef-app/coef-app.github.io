@@ -39,6 +39,18 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/app/icones/coef-32.png" />
     <link rel="apple-touch-icon" href="/app/icones/coef-180.png" />
     <link rel="manifest" href="/app/manifest.webmanifest" />
+    <!--
+      Chrome et Edge offrent l'installation une seule fois par chargement, une demi-seconde après la page : bien avant
+      que Coef démarre et l'écoute (mesuré le 11/12 : offerte à 560 ms, écoutée à 631 ms). Elle est gardée ici, au
+      plus tôt, et `src/site/installer.ts` la reprend : sans cela, « Installer Coef » ne paraissait dans le menu que
+      par chance.
+    -->
+    <script>
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window.__demandeInstallation = e;
+      });
+    </script>
     <meta name="theme-color" content="#F3F1EC" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <!--
@@ -87,6 +99,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-adf81c602dfa09c40b6c6ecc70e24452.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-fd6c9975ecd81609c9cf45ed869fbb73.js" defer></script>
 </body>
 </html>
