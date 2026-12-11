@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["H2UWML3T34.fr.coef.app"],
+        "components": [
+          { "/": "/app/f/*", "comment": "Un partage de fiches : il s'ouvre dans Coef, chez qui l'a" }
+        ]
+      }
+    ]
+  }
+}
