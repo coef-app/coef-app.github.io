@@ -8,6 +8,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Coef</title>
     <!--
+      Coef ne s'affiche pas dans le cadre d'un autre site (13/12, Noé : « si c pas coûteux oui ») : un site piégé
+      pourrait le poser en transparence sous ses propres boutons et faire cliquer dans Coef sans qu'on le voie.
+      GitHub Pages ne sait pas envoyer l'en-tête qui l'interdit (`frame-ancestors`), d'où ces lignes, avant tout le
+      reste. Un cadre de Coef lui-même (même origine) passe. Ailleurs, la page se cache, puis tente de prendre tout
+      l'onglet ; un navigateur qui refuse ce saut la laisse cachée. Un cadre qui coupe le JavaScript ne lance pas Coef
+      non plus : rien à cliquer.
+    -->
+    <script>
+      (function () {
+        var ailleurs;
+        try {
+          ailleurs = window.top !== window.self && window.top.location.origin !== window.location.origin;
+        } catch (e) {
+          // Lire l'adresse d'une page d'un autre site est refusé : c'est justement le cas à fermer.
+          ailleurs = true;
+        }
+        if (!ailleurs) return;
+        document.documentElement.style.display = 'none';
+        try {
+          window.top.location.href = window.location.href;
+        } catch (e) { /* le saut refusé : Coef reste caché dans ce cadre */ }
+      })();
+    </script>
+    <!--
       Le site publié vit sous /app sur GitHub Pages, qui ne sait pas renvoyer toutes les adresses vers
       cette page : une adresse profonde (/app/stats) tombe sur la page 404 du site public, qui revient
       ici avec le chemin dans `?__chemin=` (`scripts/site/404.html`). Le chemin est remis dans la barre
@@ -99,6 +123,6 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-cc11c8e4a0edb83da4cd59ef4572bdbc.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-8084b1b8c96e15d594b76bb750603a53.js" defer></script>
 </body>
 </html>
