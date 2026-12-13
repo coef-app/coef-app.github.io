@@ -8,5 +8,8 @@
         ]
       }
     ]
+  },
+  "webcredentials": {
+    "apps": ["H2UWML3T34.fr.coef.app"]
   }
 }
