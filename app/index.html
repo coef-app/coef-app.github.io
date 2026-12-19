@@ -60,6 +60,13 @@
       règle ensuite sur le thème de Coef. Le service worker s'inscrit à côté du manifeste
       (`src/site/installer.ts`) ; `scripts/site/exporter.mjs` réécrit ces adresses pour /app.
     -->
+    <!--
+      L'icône de l'onglet, le « C » seul (19/12, Noé, entre trois pistes : « 2 ») : crème sur une barre d'onglets
+      sombre, noir sur une claire, sans fond. Le carré crème à angles droits faisait autocollant sur sa barre sombre. Le
+      tracé est celui du « C » de `marque.svg` (`scripts/fabriquer-logo.mjs`). Le PNG reste pour un navigateur sans
+      icône SVG ; Coef installé et « Ouvrir dans l'appli » gardent l'icône du manifeste.
+    -->
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/app/icones/coef.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/app/icones/coef-32.png" />
     <link rel="apple-touch-icon" href="/app/icones/coef-180.png" />
     <link rel="manifest" href="/app/manifest.webmanifest" />
@@ -154,6 +161,6 @@
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
     <div id="chargement" aria-hidden="true"><div></div></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-a26a09bcc0052b2316376c5b2dd360c1.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-72020ef61a62d89923efe92fb4136017.js" defer></script>
 </body>
 </html>
