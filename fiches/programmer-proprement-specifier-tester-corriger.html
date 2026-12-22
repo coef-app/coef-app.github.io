@@ -115,7 +115,7 @@ assert maximum([7]) == 7</code></pre>
 </section>
 <section>
 <h2>Les bugs les plus courants</h2>
-<div class="tableau"><table><thead><tr><th>Erreur</th><th>D’où elle vient</th></tr></thead><tbody><tr><td>IndexError</td><td>un indice hors de la liste, souvent len(L) au lieu de len(L) − 1</td></tr><tr><td>ZeroDivisionError</td><td>une division par zéro, comme une moyenne d’une liste vide</td></tr><tr><td>TypeError</td><td>des types mélangés : additionner un texte et un nombre lu dans un fichier</td></tr><tr><td>Boucle infinie</td><td>une condition de while qui ne devient jamais fausse</td></tr><tr><td>Résultat faux sans erreur</td><td>une variable mal initialisée, un return dans la boucle</td></tr></tbody></table></div>
+<div class="tableau"><table><thead><tr><th>Erreur</th><th>D’où elle vient</th></tr></thead><tbody><tr><td>IndexError</td><td>un indice hors de la liste, souvent len(L) au lieu de len(L) − 1</td></tr><tr><td>ZeroDivisionError</td><td>une division par zéro, comme une moyenne d’une liste vide</td></tr><tr><td>TypeError</td><td>des types mélangés : additionner un nombre et une valeur lue dans un fichier, qui est un texte tant qu’on ne l’a pas convertie</td></tr><tr><td>Boucle infinie</td><td>une condition de while qui ne devient jamais fausse</td></tr><tr><td>Résultat faux sans erreur</td><td>une variable mal initialisée, un return dans la boucle</td></tr></tbody></table></div>
 <ul><li>Une variable créée dans une fonction est locale : elle n’existe pas en dehors. Mieux vaut passer les valeurs en paramètres que modifier des variables globales.</li></ul>
 </section>
 <section>

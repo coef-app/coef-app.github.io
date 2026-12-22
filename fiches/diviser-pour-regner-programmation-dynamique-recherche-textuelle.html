@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Diviser pour régner, programmation dynamique, recherche textuelle · Fiche de révision NSI, Terminale · Coef</title>
-<meta name="description" content="Diviser pour régner, c’est couper un problème en sous-problèmes indépendants, les résoudre, puis combiner : le tri fusion. La programmation dynamique résout…">
+<meta name="description" content="Diviser pour régner, c’est couper un problème en sous-problèmes indépendants, les résoudre, puis combiner : le tri fusion. La programmation dynamique ne…">
 <link rel="canonical" href="https://coef-app.github.io/fiches/diviser-pour-regner-programmation-dynamique-recherche-textuelle">
 <link rel="icon" href="/icone.png">
 <link rel="apple-touch-icon" href="/icone.png">
@@ -18,7 +18,7 @@
 <meta property="og:description" content="Fiche de révision · NSI · Terminale · 11 min">
 <meta property="og:image" content="https://coef-app.github.io/icone.png">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Diviser pour régner, programmation dynamique, recherche textuelle","description":"Diviser pour régner, c’est couper un problème en sous-problèmes indépendants, les résoudre, puis combiner : le tri fusion. La programmation dynamique résout…","url":"https://coef-app.github.io/fiches/diviser-pour-regner-programmation-dynamique-recherche-textuelle","inLanguage":"fr","isAccessibleForFree":true,"learningResourceType":"Fiche de révision","about":"NSI","educationalLevel":"Terminale","timeRequired":"PT11M","publisher":{"@type":"Organization","name":"Coef","url":"https://coef-app.github.io/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Diviser pour régner, programmation dynamique, recherche textuelle","description":"Diviser pour régner, c’est couper un problème en sous-problèmes indépendants, les résoudre, puis combiner : le tri fusion. La programmation dynamique ne…","url":"https://coef-app.github.io/fiches/diviser-pour-regner-programmation-dynamique-recherche-textuelle","inLanguage":"fr","isAccessibleForFree":true,"learningResourceType":"Fiche de révision","about":"NSI","educationalLevel":"Terminale","timeRequired":"PT11M","publisher":{"@type":"Organization","name":"Coef","url":"https://coef-app.github.io/"}}</script>
 <style>
 :root{--plan:#F3F1EC;--surface:#FFFFFF;--eleve:#F1EFE9;--encre:#0A0A0B;--encre2:#44444B;--discret:#6B6B74;--grille:#E9E7E1;--axe:#C2C1BB;--accent:#0A0A0B;--sur-accent:#FFFFFF;--teinte:#B5872E;--teinte-fond:#eae1d0;--teinte-encre:#795b22;--critique:#be4e3a}
 @media (prefers-color-scheme:dark){:root{--plan:#121212;--surface:#242424;--eleve:#2C2C2C;--encre:#FFFFFF;--encre2:#DCDCDC;--discret:#A6A6A6;--grille:#383838;--axe:#5A5A5A;--accent:#DCDCDC;--sur-accent:#0A0A0B;--teinte:#C99A3F;--teinte-fond:#372d1b;--teinte-encre:#C99A3F;--critique:#d96f5c}}
@@ -95,7 +95,7 @@ footer.site a{color:var(--discret)}
 <article>
 <p class="surtitre">Fiche de révision · NSI · Terminale · 11 min</p>
 <h1>Diviser pour régner, programmation dynamique, recherche textuelle</h1>
-<p class="essentiel">Diviser pour régner, c’est couper un problème en sous-problèmes indépendants, les résoudre, puis combiner : le tri fusion. La programmation dynamique résout des sous-problèmes qui se répètent une seule fois, en gardant leurs résultats. L’algorithme de Boyer-Moore cherche un motif dans un texte en sautant des positions.</p>
+<p class="essentiel">Diviser pour régner, c’est couper un problème en sous-problèmes indépendants, les résoudre, puis combiner : le tri fusion. La programmation dynamique ne résout qu’une seule fois les sous-problèmes qui se répètent, en gardant leurs résultats. L’algorithme de Boyer-Moore cherche un motif dans un texte en sautant des positions.</p>
 <section>
 <h2>Diviser pour régner : le tri fusion</h2>
 <pre><code>def fusion(a, b):

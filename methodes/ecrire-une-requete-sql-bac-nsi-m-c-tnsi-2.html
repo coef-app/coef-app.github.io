@@ -100,7 +100,7 @@ footer.site a{color:var(--discret)}
 <h2>En 3 étapes</h2>
 <ol class="etapes"><li><div>Repère dans la question les colonnes demandées et les tables qui les contiennent.</div></li><li><div>Si deux tables sont utiles, relie-les par JOIN … ON, sur la clé étrangère.</div></li><li><div>Ajoute la condition avec WHERE, puis le tri avec ORDER BY si on le demande.</div></li></ol>
 </section>
-<div class="exemple"><strong>Exemple</strong><p class="enonce">Tables livre(id, titre, annee) et emprunt(id_livre, date). Les titres des livres empruntés, du plus récent au plus ancien par année de parution ?</p><p>SELECT titre FROM livre JOIN emprunt ON livre.id = emprunt.id_livre ORDER BY annee DESC;</p></div>
+<div class="exemple"><strong>Exemple</strong><p class="enonce">Tables livre(id, titre, annee) et emprunt(id_livre, date). Pour chaque emprunt, le titre du livre emprunté, en commençant par les livres parus le plus récemment ?</p><p>SELECT titre FROM livre JOIN emprunt ON livre.id = emprunt.id_livre ORDER BY annee DESC;</p></div>
 <div class="piege"><strong>Le piège</strong><p>Mettre la condition de jointure dans WHERE en oubliant JOIN, ou trier par une colonne qu’on n’a pas.</p></div>
 </article>
 <aside class="coef" aria-labelledby="titre-coef">

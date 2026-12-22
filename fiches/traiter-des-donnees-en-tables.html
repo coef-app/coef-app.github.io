@@ -117,7 +117,7 @@ meilleur = par_moyenne[0][&quot;nom&quot;]</code></pre>
 </section>
 <section>
 <h2>Fusionner des tables</h2>
-<p>Deux tables qui partagent un descripteur se fusionnent : pour chaque enregistrement de l’une, on cherche celui de l’autre qui a la même valeur du descripteur commun, et on réunit les deux dictionnaires. Avant, on vérifie la cohérence : mêmes noms de colonnes, pas de doublons, mêmes formats.</p>
+<p>Deux tables qui partagent un descripteur se fusionnent : pour chaque enregistrement de l’une, on cherche celui de l’autre qui a la même valeur du descripteur commun, et on réunit les deux dictionnaires. Avant, on vérifie la cohérence : le descripteur commun a le même nom et le même format dans les deux tables, et il n’y a pas de doublons.</p>
 <pre><code>def fusion(t1, t2, cle):
     resultat = []
     for a in t1:

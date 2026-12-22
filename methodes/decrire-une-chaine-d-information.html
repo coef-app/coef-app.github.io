@@ -98,10 +98,10 @@ footer.site a{color:var(--discret)}
 <p class="essentiel">Tu suis le trajet de l'information, acquérir puis traiter puis communiquer, et tu donnes pour chaque fonction le composant qui la réalise.</p>
 <section>
 <h2>En 4 étapes</h2>
-<ol class="etapes"><li><div>Repère ce que l'objet détecte : chaque information prélevée correspond à un capteur, qui réalise la fonction acquérir.</div></li><li><div>Trouve le composant qui décide, souvent une carte à microcontrôleur : il réalise la fonction traiter.</div></li><li><div>Cherche où part l'ordre ou le message, vers la chaîne d'énergie, un écran ou un voyant : c'est la fonction communiquer.</div></li><li><div>Vérifie que tu n'as mis aucun composant de la chaîne d'énergie, comme la batterie, le moteur ou la LED, dans la chaîne d'information.</div></li></ol>
+<ol class="etapes"><li><div>Repère ce que l'objet détecte : chaque information prélevée correspond à un capteur, qui réalise la fonction acquérir.</div></li><li><div>Trouve le composant qui décide, souvent une carte à microcontrôleur : il réalise la fonction traiter.</div></li><li><div>Cherche où part l'ordre ou le message, vers la chaîne d'énergie, un écran ou un voyant : c'est la fonction communiquer.</div></li><li><div>Vérifie que tu n'as mis aucun composant de la chaîne d'énergie, comme la batterie, le moteur ou une lampe qui éclaire, dans la chaîne d'information. Attention à la LED : si elle sert de voyant ou d'afficheur, elle communique, et elle est bien dans la chaîne d'information.</div></li></ol>
 </section>
 <div class="exemple"><strong>Exemple</strong><p class="enonce">Un sèche-mains se met en marche quand on approche les mains. Décris sa chaîne d'information.</p><p>Un capteur infrarouge détecte les mains : il acquiert. La carte électronique reçoit ce signal et décide de mettre en marche : elle traite. Elle envoie l'ordre à l'interrupteur commandé du moteur : elle communique. La chaîne d'énergie prend alors le relais pour souffler l'air.</p></div>
-<div class="piege"><strong>Le piège</strong><p>Placer l'actionneur, par exemple la LED ou le moteur, dans la chaîne d'information. L'actionneur agit, il appartient à la chaîne d'énergie.</p></div>
+<div class="piege"><strong>Le piège</strong><p>Placer l'actionneur, par exemple le moteur ou la lampe à LED d'un éclairage, dans la chaîne d'information. L'actionneur agit, il appartient à la chaîne d'énergie ; une LED qui sert de voyant, elle, communique.</p></div>
 </article>
 <aside class="coef" aria-labelledby="titre-coef">
   <h2 id="titre-coef">Révise avec Coef</h2>
