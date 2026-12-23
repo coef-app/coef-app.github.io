@@ -129,7 +129,7 @@ def recherche(arbre, x):
     if x &lt; arbre.valeur:
         return recherche(arbre.gauche, x)
     return recherche(arbre.droit, x)</code></pre>
-<div class="exemple"><strong>Exemple</strong><p class="enonce">Combien de nœuds la recherche de 7 visite-t-elle dans l’arbre du schéma ?</p><p>8 (7 est plus petit : à gauche), 3 (7 est plus grand : à droite), 6 (à droite), puis 7 : trouvé, après 4 nœuds. Le coût est au plus la hauteur de l’arbre : environ <math><mrow><msub><mrow><mi mathvariant="normal">log</mi></mrow><mrow><mn>2</mn></mrow></msub><mi>n</mi></mrow></math> si l’arbre est équilibré, mais jusqu’à <math><mi>n</mi></math> s’il est filiforme.</p></div>
+<div class="exemple"><strong>Exemple</strong><p class="enonce">Combien de nœuds la recherche de 7 visite-t-elle dans l’arbre du schéma ?</p><p>8 (7 est plus petit : à gauche), 3 (7 est plus grand : à droite), 6 (à droite), puis 7 : trouvé, après 4 nœuds. Le coût est au plus la hauteur de l’arbre : environ <math><mrow><msub><mrow><mi mathvariant="normal">log</mi></mrow><mrow><mn>2</mn></mrow></msub><mspace width="0.17em"/><mi>n</mi></mrow></math> si l’arbre est équilibré, mais jusqu’à <math><mi>n</mi></math> s’il est filiforme.</p></div>
 </section>
 <section class="retenir">
 <h2>À retenir</h2>
