@@ -48,6 +48,46 @@
       })();
     </script>
     <!--
+      Une page ouverte par son adresse se range à côté du menu de gauche, comme par un clic (22/12) : `/app/pro` prenait
+      toute la fenêtre, menu compris. L'adresse est réécrite avant que Coef démarre, comme juste au-dessus ; sous 720 px,
+      le site est l'app du téléphone et rien ne change. La liste est celle de `adressesARanger`
+      (`src/site/pagesHebergees.ts`) : `pagesHebergees.test.ts` la compare et donne la ligne à recopier.
+    -->
+    <script>
+      (function () {
+        try {
+          if (window.innerWidth < 720) return;
+          var pages = (
+            'accepter-defi admin admin-accueil admin-annonce admin-beta-ent admin-donnees admin-dossier admin-ecrire admin-effets ' +
+            'admin-entonnoirs admin-eval-blanche admin-expliquer admin-fil admin-fin-seance admin-flammes ' +
+            'admin-inviter-beta admin-lien admin-photo admin-pile admin-plus admin-retour admin-retours ' +
+            'admin-sondages admin-suspendre admin-usage admin-usage-avance age ajouter-ami amis-nouveautes ' +
+            'annee-scolaire apparence atelier beta-conditions beta-ent beta-ent-formulaire bibliotheque boite ' +
+            'bulletin-ecole cadran choisir-matiere combien combien-ia compte conditions confidentialite defi ' +
+            'deplacer-fiche developpeur documents-ecole ecole-modifier ecole-notifications ecrire-coef emploi ' +
+            'emploi-ecole emploi-matiere emploi-matieres emploi-tour ent-expediteur ent-message ent-relier ' +
+            'envoyer-fiche evenement examens examens-du-calendrier exercice-ia exercices exercices-matiere feuille-td ' +
+            'fiche-ia fiche-salle flamme icone jours-max ma-classe matiere matieres ' +
+            'mes-amis mes-exercices mes-exercices-matiere message mon-ecole mon-exercice ' +
+            'mot-de-passe musee note-bac notifs-notes nouveautes nouvelle-fiche objectif parcoursup ' +
+            'parcoursup-chercher parcoursup-formation parcoursup-nouveautes parcoursup-projet partager-fiches ' +
+            'pile-modifier plan pomodoro poser-fiche pro qcm-fiche qg question-carte raccourcis-clavier ranger-seance recap sondage-app sondage-coef sondage-ecole ' +
+            'recaps-mois reglages rendez-vous reviser reviser-ensemble reviser-quoi roulette rythme ' +
+            'salle-attente seance signaler simulateur simuler son-de-fond sons-vibrations test-ensemble theme ' +
+            'titre-fiche trouver-lien-emploi visibilite'
+          ).split(' ');
+          var doubles = {"ami":"amis/ami","ami-calendrier":"amis/ami-calendrier","ami-emploi":"amis/ami-emploi","ami-notes":"amis/ami-notes","ami-stats":"amis/ami-stats","carte":"fiches/carte","document":"fiches/document","fiche":"fiches/fiche","notes-matiere":"moyennes/matiere","notes-texte":"moyennes/notes-texte","nouvelle-note":"moyennes/nouvelle-note"};
+          var m = /^((?:\/app)?)\/([^\/]+)\/?$/.exec(location.pathname);
+          if (!m) return;
+          var vers = doubles[m[2]] || (pages.indexOf(m[2]) >= 0 ? 'page?vers=' + m[2] : null);
+          if (!vers) return;
+          var suite = location.search.slice(1);
+          var lien = vers.indexOf('?') < 0 ? '?' : '&';
+          history.replaceState(null, '', m[1] + '/' + vers + (suite ? lien + suite : '') + location.hash);
+        } catch (e) { /* la page s'ouvre en grand, comme avant */ }
+      })();
+    </script>
+    <!--
       Le modèle d'Expo, au fond près (l'audit de performance du 23/11) : le sien laissait la page
       blanche, même en sombre, le temps que tout Coef arrive. Le fond de Coef d'emblée (`plan`, clair
       ou sombre selon l'ordinateur), et rien d'autre : pas de texte, qu'il faudrait faire valider.
@@ -161,6 +201,6 @@
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
     <div id="chargement" aria-hidden="true"><div></div></div>
-  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-82b469f77823b226a3f730ed044f6464.js" defer></script>
+  <script src="/app/_expo/static/js/web/__expo-metro-runtime-8c088df87a31e4e6accd81c554ec290d.js" defer></script><script src="/app/_expo/static/js/web/index-51355882de57db5f8ae2265af082ca91.js" defer></script>
 </body>
 </html>

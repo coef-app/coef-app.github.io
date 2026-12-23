@@ -15,6 +15,8 @@
         var base = '/app';
         var l = window.location;
         if (l.pathname === base || l.pathname.indexOf(base + '/') === 0) {
+          // Déjà renvoyée une fois : c'est /app/ elle-même qui manque (une publication en cours). Se renvoyer encore figeait l'onglet.
+          if (l.search.indexOf('__chemin=') !== -1) return;
           var reste = l.pathname.slice(base.length) || '/';
           l.replace(base + '/?__chemin=' + encodeURIComponent(reste + l.search) + l.hash);
         } else {

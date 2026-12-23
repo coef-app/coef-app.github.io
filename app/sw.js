@@ -6,10 +6,12 @@
  *   jamais par lui). Toutes les adresses partent de cette portée : rien n'est écrit en dur.
  * - Une page vient toujours du réseau d'abord : une nouvelle version du site arrive dès qu'elle est publiée. Sans
  *   réseau, la dernière page gardée la remplace : Coef s'ouvre, avec ce que cet ordinateur a déjà (le site ne sert
- *   qu'une page, la même pour toutes les adresses).
+ *   qu'une page, la même pour toutes les adresses). Elle n'est gardée qu'une fois son code arrivé (22/12) : le réseau
+ *   lâchait entre les deux, et Coef s'ouvrait vide alors que la version d'avant, complète, était encore là.
  * - Les fichiers du site (`_expo/static/`, `assets/`, `icones/`) portent leur empreinte dans leur nom : gardés une
  *   fois, ils ne changent plus, et se servent du cache. Ceux qu'une page ne charge qu'à la demande (le contenu du hub,
- *   l'écran de séance) se gardent la première fois qu'ils passent. Les plus anciens partent au-delà de `PLAFOND`.
+ *   l'écran de séance) se gardent la première fois qu'ils passent. Les plus anciens partent au-delà de `PLAFOND`, sauf
+ *   ceux que la page ouverte vient de demander : un fichier inchangé depuis dix publications sert toujours.
  * - Rien d'autre ne passe ici : ni la base, ni l'IA, ni aucune autre adresse. Aucune donnée d'un élève n'est gardée.
  *
  * Il ne s'inscrit que sur le site publié, jamais en développement (`src/site/installer.ts`). Pour le retirer un jour :
@@ -19,7 +21,7 @@
 const VERSION = 'coef-2';
 const PAGE = VERSION + '-page';
 const FICHIERS = VERSION + '-fichiers';
-const PLAFOND = 600;
+const PLAFOND = 900;
 const BASE = new URL(self.registration.scope).pathname;
 
 function estUnFichierDuSite(url) {
@@ -27,7 +29,7 @@ function estUnFichierDuSite(url) {
   return chemin.startsWith(BASE + '_expo/static/') || chemin.startsWith(BASE + 'assets/') || chemin.startsWith(BASE + 'icones/');
 }
 
-/** Les fichiers que la page nomme (le code, la feuille de style) : gardés tout de suite. */
+/** Les fichiers que la page nomme, gardés tout de suite ; vrai si son code est là en entier (une icône peut manquer). */
 async function garderLesFichiersDe(html) {
   const cache = await caches.open(FICHIERS);
   const adresses = new Set();
@@ -37,25 +39,37 @@ async function garderLesFichiersDe(html) {
       if (url.origin === self.location.origin && estUnFichierDuSite(url)) adresses.add(url.pathname + url.search);
     } catch (e) { /* une adresse illisible : on passe */ }
   }
-  await Promise.all([...adresses].map(async (adresse) => {
-    if (await cache.match(adresse)) return;
+  const arrives = await Promise.all([...adresses].map(async (adresse) => {
+    if (await cache.match(adresse)) return true;
     try {
       const reponse = await fetch(adresse);
       if (reponse.ok) await cache.put(adresse, reponse);
+      if (reponse.ok) return true;
     } catch (e) { /* hors ligne : la prochaine visite s'en charge */ }
+    return !adresse.startsWith(BASE + '_expo/static/');
   }));
+  return arrives.every(Boolean);
 }
 
 async function garderLaPage(reponse) {
+  if (!await garderLesFichiersDe(await reponse.clone().text())) return;
   const cache = await caches.open(PAGE);
-  await cache.put(BASE, reponse.clone());
-  await garderLesFichiersDe(await reponse.text());
+  await cache.put(BASE, reponse);
 }
+
+/** Ce que les pages ouvertes ont demandé : jamais retiré, même gardé depuis longtemps. */
+const demandes = new Set();
 
 async function tailler() {
   const cache = await caches.open(FICHIERS);
   const cles = await cache.keys();
-  for (let i = 0; i < cles.length - PLAFOND; i += 1) await cache.delete(cles[i]);
+  let enTrop = cles.length - PLAFOND;
+  for (const cle of cles) {
+    if (enTrop <= 0) return;
+    if (demandes.has(new URL(cle.url).pathname)) continue;
+    await cache.delete(cle);
+    enTrop -= 1;
+  }
 }
 
 self.addEventListener('install', (evenement) => {
@@ -98,6 +112,7 @@ self.addEventListener('fetch', (evenement) => {
   }
 
   if (!estUnFichierDuSite(url)) return;
+  demandes.add(url.pathname);
   evenement.respondWith((async () => {
     const cache = await caches.open(FICHIERS);
     const gardee = await cache.match(requete);
