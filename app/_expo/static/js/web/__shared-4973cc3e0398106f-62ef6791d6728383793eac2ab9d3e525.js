@@ -1,0 +1,3 @@
+var _sentryDebugIds,_sentryDebugIdIdentifier;void 0===_sentryDebugIds&&(_sentryDebugIds={});try{var stack=(new Error).stack;stack&&(_sentryDebugIds[stack]="9a9e640a-4c82-4779-9177-aab43efd4d58",_sentryDebugIdIdentifier="sentry-dbid-9a9e640a-4c82-4779-9177-aab43efd4d58")}catch(e){}
+__d(function(g,r,i,a,m,e,d){m.exports={uri:"/app/assets/assets/icon.22c49838c07bc640013171178ce09113.png",width:1024,height:1024,toString(){return this.uri}}},331,[]);
+(function(){var s=typeof document!=="undefined"&&document.currentScript;if(s&&s.namespaceURI==="http://www.w3.org/1999/xhtml"&&s.tagName==="SCRIPT"&&typeof s.src==="string"&&s.src){var k="__expo_chunk_completion__";(globalThis[k]||(globalThis[k]=new Set())).add(s.src);}})();
