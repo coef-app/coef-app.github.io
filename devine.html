@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex">
+<meta name="description" content="Parie sur la note de ton pote, puis découvre la vraie.">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<title>Devine ma note</title>
+<style>
+:root{
+  --plan:#F2F2F7;--encre:#0A0A0B;--encre2:#44444B;--discret:#6B6B74;--trait:#E5E5EA;
+  --accent:#0A0A0B;--sur-accent:#FFFFFF;--champ:#FFFFFF;--rouge:#E5484D;--teinte:#3D7CBF;
+  --sortie:cubic-bezier(.22,.8,.3,1);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --plan:#121212;--encre:#FFFFFF;--encre2:#DCDCDC;--discret:#A6A6A6;--trait:#383838;
+    --accent:#DCDCDC;--sur-accent:#0A0A0B;--champ:#242424;--teinte:#5B93D6;
+  }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%;background:var(--plan)}
+body{margin:0;background:var(--plan);color:var(--encre);overflow-x:hidden;
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:460px;min-height:100vh;min-height:100svh;margin:0 auto;display:flex;flex-direction:column;
+  padding:calc(20px + env(safe-area-inset-top)) 20px calc(18px + env(safe-area-inset-bottom))}
+a{color:inherit}
+h1,h2,p,ol{margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+[hidden]{display:none!important}
+/* Le logo prend l'encre du thème : un masque sur le dessin du site. */
+.marque{display:block;width:56px;height:15px;background:var(--encre);-webkit-mask:url(/marque.svg) left center/contain no-repeat;
+  mask:url(/marque.svg) left center/contain no-repeat;font-size:0;color:transparent}
+#page{flex:1;display:flex;flex-direction:column;opacity:0;transition:opacity .28s ease}
+#page.la{opacity:1}
+#tete{margin-top:26px;min-height:68px;transition:opacity .18s ease}
+#tete.change{opacity:0}
+h1{font-size:31px;line-height:1.14;letter-spacing:-.9px;font-weight:700;overflow-wrap:anywhere}
+#sous{margin-top:7px;font-size:16.5px;color:var(--encre2);overflow-wrap:anywhere}
+#sous b{font-weight:600;color:var(--teinte)}
+/* Le jeu au milieu de l'écran, puis en haut : deux vides qui se referment quand la note est tombée. Les jetons tombent
+   derrière le nombre : devant, ils le cachaient en passant. */
+.vide{flex:1 1 0;min-height:14px;transition:flex-grow .7s var(--sortie),min-height .7s var(--sortie)}
+.tombee .vide{flex-grow:.0001;min-height:0}
+#nombre{position:relative;z-index:1;display:flex;justify-content:center;align-items:baseline;font-weight:800;font-size:92px;line-height:1;letter-spacing:-4px;
+  font-variant-numeric:tabular-nums;transition:color .3s ease,font-size .7s var(--sortie),margin .7s var(--sortie)}
+#nombre small{font-size:.3em;font-weight:600;letter-spacing:-.4px;color:var(--discret);margin-left:8px}
+.tombee #nombre{font-size:68px;letter-spacing:-3px;margin-top:22px;color:var(--teinte)}
+/* Pile dessus : la couleur de la matière s'allume derrière la note, puis s'éteint. */
+.pile #nombre::before{content:"";position:absolute;inset:-70px 0;background:radial-gradient(closest-side,var(--teinte),transparent);opacity:0;
+  pointer-events:none;animation:lueur 1.9s ease-out .25s}
+@keyframes lueur{0%{opacity:0;transform:scale(.5)}22%{opacity:.34}100%{opacity:0;transform:scale(1.25)}}
+/* La règle va d'un bord à l'autre de l'écran ; au-dessus d'elle, la place des jetons, qui s'ouvre quand ils tombent. */
+#boite{position:relative;margin:12px -20px 0;height:78px;transition:height .7s var(--sortie);touch-action:pan-y}
+#toile{position:absolute;left:0;bottom:0;width:100%;display:block;pointer-events:none}
+.tombee #toile{pointer-events:auto;cursor:pointer}
+/* Le pari fait, son jeton se pose sur la règle : elle lui laisse sa place sous le nombre. */
+.parie #boite{height:100px}
+#glisse{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;cursor:grab;
+  outline:none;-webkit-user-select:none;user-select:none;touch-action:pan-x pan-y}
+#glisse::-webkit-scrollbar{display:none}
+#glisse.tiree{cursor:grabbing;scroll-snap-type:none}
+#glisse.menee{scroll-snap-type:none}
+#piste{display:flex;width:max-content;height:100%;padding:0 calc(50% - 7px)}
+#piste i{flex:none;width:14px;scroll-snap-align:center}
+#glisse:focus-visible{outline:2px solid var(--teinte);outline-offset:-3px;border-radius:16px}
+#indice{height:22px;margin-top:16px;text-align:center;font-size:15px;line-height:22px;color:var(--discret);overflow:hidden;
+  transition:opacity .2s ease,height .7s var(--sortie),margin .7s var(--sortie)}
+.tombee #indice{opacity:0;height:0;margin-top:0}
+#bas{padding-top:10px;transition:opacity .2s ease}
+.parie #bas{opacity:0;pointer-events:none}
+#deja{text-align:center;font-size:15px;color:var(--encre2);margin-bottom:14px;text-wrap:balance}
+.bouton{display:block;width:100%;border:0;border-radius:27px;padding:15px 18px;background:var(--accent);color:var(--sur-accent);
+  font-weight:600;font-size:17px;line-height:24px;text-align:center;text-decoration:none;cursor:pointer;
+  transition:opacity .15s ease,transform .15s ease;font-variant-numeric:tabular-nums}
+.bouton:active{opacity:.75;transform:scale(.985)}
+.bouton[disabled]{opacity:.45}
+/* Le prénom ne se demande qu'une fois le pari fait : la page commence par un jeu, pas par un formulaire. */
+#signer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .34s var(--sortie)}
+#signer>div{overflow:hidden;min-height:0}
+#signer.ouvert{grid-template-rows:1fr}
+#prenom{display:block;width:100%;height:54px;border:1px solid var(--trait);border-radius:16px;background:var(--champ);padding:0 18px;font-size:17px;
+  outline:none;-webkit-appearance:none;appearance:none}
+#prenom:focus{border-color:var(--teinte)}
+#prenom::placeholder{color:var(--discret);opacity:1}
+#aparte{font-size:13px;line-height:1.4;color:var(--discret);padding:8px 4px 14px}
+#aparte.rate{color:var(--rouge)}
+.petit{display:block;margin:0 auto;padding:13px 16px 2px;border:0;background:none;color:var(--discret);font-size:14px;cursor:pointer}
+#reessayer{margin-top:22px}
+#suite{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .45s var(--sortie)}
+#suite.la{opacity:1;transform:none}
+#combien{margin-top:20px;font-size:20px;font-weight:700;letter-spacing:-.4px}
+#liste{list-style:none;margin-top:4px}
+#liste li{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 10px;margin:0 -10px;border-radius:12px;cursor:pointer;
+  font-variant-numeric:tabular-nums;position:relative;transition:background .18s ease}
+#liste li+li::before{content:"";position:absolute;left:10px;right:10px;top:0;height:1px;background:var(--trait)}
+#liste li.choisi{background:color-mix(in srgb,var(--encre) 7%,transparent)}
+#liste li.choisi::before,#liste li.choisi+li::before{opacity:0}
+.rang{flex:none;width:20px;color:var(--discret);font-size:15px}
+.qui{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+.moi .qui{font-weight:700}
+.pari{font-weight:600}
+.ecart{flex:none;min-width:74px;text-align:right;color:var(--discret);font-size:15px}
+.premier .ecart{color:var(--teinte);font-weight:600}
+#toutes{display:block;width:100%;min-height:46px;border:0;border-top:1px solid var(--trait);background:none;text-align:left;padding:0 0 0 32px;
+  color:var(--encre2);font-size:15px;cursor:pointer}
+#porte{margin-top:34px}
+#porte h2{font-size:22px;line-height:1.2;letter-spacing:-.5px}
+#porte p{margin:5px 0 16px;color:var(--encre2)}
+.autre{display:block;text-align:center;padding:14px;color:var(--encre2);text-decoration:none;font-size:15.5px}
+footer{margin-top:20px;text-align:center;font-size:12.5px;color:var(--discret)}
+footer a{text-decoration:none}
+/* Un lien rouvert : tout est déjà à sa place, seuls les jetons tombent. */
+.direct *{transition:none!important}
+@media (max-height:560px){#nombre{font-size:72px}}
+@media (pointer:fine){html{overflow-y:scroll}}
+@media (prefers-reduced-motion:reduce){*,*::before{transition-duration:.01ms!important;animation:none!important}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Coef">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Devine ma note">
+<meta property="og:description" content="Parie sur la note de ton pote, puis découvre la vraie.">
+<meta property="og:image" content="https://coef-app.github.io/devine-apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Une note cachée, sur vingt">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+<a class="marque" href="/">Coef</a>
+<div id="page">
+  <div id="tete" aria-live="polite"><h1 id="titre">Devine ma note</h1><p id="sous"></p></div>
+  <button class="bouton" id="reessayer" type="button" hidden>Réessayer</button>
+  <div class="vide"></div>
+  <div id="jeu">
+    <p id="nombre" aria-hidden="true"><span id="valeur">10</span><small id="sur">/20</small></p>
+    <div id="boite">
+      <div id="glisse" role="slider" tabindex="0" aria-label="Ton pari"><div id="piste"></div></div>
+      <canvas id="toile" aria-hidden="true"></canvas>
+    </div>
+    <p id="indice"></p>
+  </div>
+  <div id="suite" hidden>
+    <h2 id="combien"></h2>
+    <ol id="liste"></ol>
+    <button id="toutes" type="button" hidden></button>
+    <section id="porte">
+      <h2>À ton tour</h2>
+      <p>Fais deviner ta prochaine note. Dans Coef, tu as aussi ta moyenne, tes contrôles et tes révisions.</p>
+      <a class="bouton" id="obtenir" href="https://apps.apple.com/app/apple-store/id6805438755?pt=129314230&amp;ct=devine&amp;mt=8">Télécharger Coef</a>
+      <a class="autre" id="ailleurs" href="/">C’est quoi, Coef ?</a>
+    </section>
+    <footer><a id="signaler" href="mailto:coef.app.contact@gmail.com">Signaler cette page</a> · <a href="/confidentialite.html">Confidentialité</a></footer>
+  </div>
+  <div class="vide"></div>
+  <form id="bas" autocomplete="on" novalidate>
+    <p id="deja"></p>
+    <div id="signer"><div>
+      <input id="prenom" name="prenom" type="text" placeholder="Ton prénom" aria-label="Ton prénom" aria-describedby="aparte" autocomplete="given-name"
+        autocapitalize="words" autocorrect="off" spellcheck="false" maxlength="20" enterkeyhint="go" tabindex="-1">
+      <p id="aparte"></p>
+    </div></div>
+    <button class="bouton" id="valider" type="submit">Parier</button>
+    <button class="petit" id="changer" type="button" hidden></button>
+  </form>
+</div>
+<noscript><p style="margin-top:40px">Active JavaScript pour parier.</p></noscript>
+</main>
+<script>
+"use strict";(()=>{function Ee(e){for(let n of String(e!=null?e:"").replace(/^\?/,"").split("&")){let r=n.replace(/^(?:c|code)=/i,"").replace(/=$/,"").toUpperCase();if(/^[A-Z0-9]{8}$/.test(r))return r}return null}var Ce=e=>e<=10?.25:e<=30?.5:e<=100?1:Math.ceil(e/100);function K(e){let n=Ce(e),r=[];for(let t=0;t*n<e-1e-9;t++)r.push(te(t*n));return r.push(e),r}function ee(e){var t;let n=(t=[1,2,5,10,20,25,50,100,200,250].find(i=>e/i<=5))!=null?t:e,r=[];for(let i=0;i<e-n*.6;i+=n)r.push(i);return r.push(e),r}var we=e=>e<=5?.5:e<=30?1:e<=100?5:5*Ce(e),$e=(e,n)=>Math.abs(e/n-Math.round(e/n))<1e-6,te=e=>Math.round(e*100)/100,L=e=>String(te(e)).replace(".",","),k=e=>`${L(e)} point${e>=2?"s":""}`,ne=e=>/^[aàâeéèêëiîïoôuùû]/i.test(e)?`d’${e}`:`de ${e}`;function Ae(e,n){if(n<=0||e.length===0)return null;if(n===1)return`${e[0]} a déjà parié`;let r=e.slice(0,n>3?2:3),t=n-r.length;return t>0?`${r.join(", ")} et ${t} autre${t>1?"s":""} ont déjà parié`:`${r.slice(0,-1).join(", ")} et ${r[r.length-1]} ont déjà parié`}var De=(e,n)=>te(Math.abs(e-n));function Se(e,n){let r=e.map(t=>({...t,ecart:De(t.pari,n),rang:0})).sort((t,i)=>t.ecart-i.ecart||t.id-i.id);return r.forEach((t,i)=>{t.rang=i>0&&r[i-1].ecart===t.ecart?r[i-1].rang:i+1}),r}function Te(e,n,r){let t=De(e,n);return t===0?"Pile dessus":t*20/r>3?`Raté de ${k(t)}`:`À ${k(t)} près`}var Pe=5,_e=(e,n)=>e.length<=Pe+2?[...e]:e.filter((r,t)=>t<Pe||r.id===n),je=e=>e<=12?30:e<=24?26:e<=40?22:18,B=128,re=e=>{var n;return((n=Array.from(e.trim())[0])!=null?n:"·").toUpperCase()};function ie(e,n,r=B){let t=[];e.forEach((s,u)=>{let f=0;for(let l=0;l<u;l++){let h=Math.abs(e[l]-s);h<n&&(f=Math.max(f,t[l]+Math.sqrt(n*n-h*h)))}t.push(f)});let i=Math.max(0,...t),o=Math.max(0,r-n);return i>o?t.map(s=>i===0?0:s*o/i):t}var Re=e=>Math.min(130,1400/Math.max(1,e)),U=e=>150+Math.sqrt(Math.max(0,e))*22;var J={haut:41,epais:3.5},nt={haut:29,epais:3},rt={haut:18,epais:2},R=14,me=12,it=25,z=30,de=me+J.haut+it,O=B+30,X=de+B+64,Ue='-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif',a=e=>document.getElementById(e),I=document.body,A=matchMedia("(prefers-reduced-motion: reduce)"),T=matchMedia("(prefers-color-scheme: dark)"),E=(e,n,r)=>e+(n-e)*r,_=(e,n,r)=>Math.min(r,Math.max(n,e)),Je=e=>1-(1-e)**3,Ne=e=>e<.5?4*e**3:1-(2-2*e)**3/2,pe=e=>e,Oe={};function Xe(e){var n;try{return localStorage.getItem(e)}catch{return(n=Oe[e])!=null?n:null}}function Ve(e,n){Oe[e]=n;try{localStorage.setItem(e,n)}catch{}}function ot(e){let n=`coef.devine.${e}`,r=Xe(n);if(r&&/^[0-9a-f-]{36}$/.test(r))return r;let t=crypto.getRandomValues(new Uint8Array(16));t[6]=t[6]&15|64,t[8]=t[8]&63|128;let i=Array.from(t,s=>s.toString(16).padStart(2,"0")).join(""),o=`${i.slice(0,8)}-${i.slice(8,12)}-${i.slice(12,16)}-${i.slice(16,20)}-${i.slice(20)}`;return Ve(n,o),o}async function fe(e,n){var i;let r=await fetch(`https://mhwwczsawkikddqkvlir.supabase.co/rest/v1/rpc/${e}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:"sb_publishable_4FvZEOa3m4OUUQaoT6QBwA_x6p_GJr9"},body:JSON.stringify(n)}),t=await r.json().catch(()=>null);if(!r.ok)throw new Error((i=t==null?void 0:t.message)!=null?i:`réponse ${r.status}`);return t}var ae=e=>[1,3,5].map(n=>parseInt(e.slice(n,n+2),16)),Fe=(e,n,r)=>{let t=ae(e),i=ae(n);return`rgb(${t.map((o,s)=>Math.round(E(o,i[s],r))).join(",")})`},st=e=>{let[n,r,t]=ae(e).map(i=>{let o=i/255;return o<=.04045?o/12.92:((o+.055)/1.055)**2.4});return .2126*n+.7152*r+.0722*t>.36?"#0A0A0B":"#FFFFFF"},d={plan:"#F2F2F7",encre:"#0A0A0B",discret:"#6B6B74",pale:"",jeton:"",surJeton:"",teinte:"#3D7CBF",surTeinte:"#FFFFFF"};function Ie(e){d.teinte=T.matches?e.sombre:e.clair,document.documentElement.style.setProperty("--teinte",d.teinte);let n=getComputedStyle(document.documentElement),r=t=>n.getPropertyValue(t).trim();d.plan=r("--plan"),d.encre=r("--encre"),d.discret=r("--discret"),d.surJeton=r("--encre2"),d.pale=Fe(d.plan,d.encre,T.matches?.2:.13),d.jeton=Fe(d.plan,d.encre,T.matches?.24:.14),d.surTeinte=st(d.teinte),he()}var j=a("toile"),c=j.getContext("2d"),x=0,b=20,v=K(20),Ge=new Set(ee(20)),p={focus:10,recul:0,note:0,tombee:!1},P=[],y=30,V=null,le=new Set,D=null,F=!1;function He(){x=a("boite").clientWidth||390;let e=Math.min(3,window.devicePixelRatio||1);j.width=Math.round(x*e),j.height=Math.round(X*e),j.style.height=`${X}px`,c.setTransform(e,0,0,e,0,0)}var qe=()=>{var e;return R/(((e=v[1])!=null?e:b)-v[0])},G=()=>(x-2*z)/b,S=e=>E(x/2,z+p.note*G(),p.recul)+(e-p.focus)*qe()*(G()/qe())**p.recul,H=X-de+me;function ke(e,n,r,t=0){let i=r/2;c.beginPath(),c.arc(e,H-t+i,i,Math.PI,0),c.arc(e,H+n-i,i,0,Math.PI),c.closePath(),c.fill()}function at(){let e=P.find(t=>t.id===D),n=Math.abs(S(v[1])-S(v[0])),r=we(b);c.textAlign="center",c.font=`500 13px ${Ue}`;for(let t of v){let i=S(t);if(i<-40||i>x+40)continue;let o=Ge.has(t),s=$e(t,r),u=o?J:s?nt:rt,f=E(_(Math.min(i,x-i)/56,0,1),1,p.recul);c.globalAlpha=f*(o||s?1:_((n-3)/4,0,1));let l=!p.tombee&&t<=p.focus+1e-6,h=e&&p.tombee&&t>=Math.min(e.pari,p.note)-1e-6&&t<=Math.max(e.pari,p.note)+1e-6;c.fillStyle=l?d.encre:h?d.teinte:d.pale,ke(i,u.haut,u.epais),o&&(c.fillStyle=d.discret,c.fillText(L(t),_(i,12,x-12),H+J.haut+19))}c.globalAlpha=1,c.fillStyle=p.tombee?d.teinte:d.encre,ke(p.tombee?S(p.note):x/2,J.haut,5,me)}function lt(){let e=performance.now();c.textAlign="center",c.textBaseline="middle",c.font=`600 ${Math.round(y*.43)}px ${Ue}`;for(let n of P){let r=(e-n.depart)/n.chute;if(r<0)continue;let t=S(n.pari),i=H-3-y/2-E(O,n.y,Math.min(1,r)**2),o=le.has(n.id);c.globalAlpha=Math.min(1,r*4)*(F&&D!==n.id?.4:1),c.beginPath(),c.arc(t,i,y/2,0,2*Math.PI),c.fillStyle=o?d.teinte:n.id===V?d.encre:d.jeton,c.fill(),c.lineWidth=1.5,c.strokeStyle=d.plan,c.stroke(),c.fillStyle=o?d.surTeinte:n.id===V?d.plan:d.surJeton,c.fillText(n.initiale,t,i+.5)}c.textBaseline="alphabetic",c.globalAlpha=1}function Y(){c.clearRect(0,0,x,X),at(),lt()}var oe=!1;function he(){oe||(oe=!0,requestAnimationFrame(()=>{oe=!1,Y()}))}function w(e,n,r=()=>{}){return A.matches||e<=0?(r(1),Y(),Promise.resolve()):new Promise(t=>{let i=0,o=s=>{i||(i=s);let u=Math.min(1,(s-i)/e);r(n(u)),Y(),u<1?requestAnimationFrame(o):t()};requestAnimationFrame(o)})}var Q=e=>new Promise(n=>{setTimeout(n,A.matches?0:e)}),m=a("glisse"),N=a("valider"),q=-1,Ye=!1,Qe=!1,be=!1,Z=()=>v.length-1;function ct(e){let n=_(Math.floor(e),0,Z()-1);return E(v[n],v[n+1],e-n)}var W=e=>{a("valeur").textContent=L(e)};function ge(){var r;if(Qe)return;let e=m.scrollLeft/R;p.focus=ct(e);let n=_(Math.round(e),0,Z());if(n!==q){q=n;let t=v[n];if(W(t),Ye||(N.textContent=`Parier ${L(t)}`),m.setAttribute("aria-valuenow",String(t)),m.setAttribute("aria-valuetext",`${L(t)} sur ${L(b)}`),be)try{(r=navigator.vibrate)==null||r.call(navigator,3)}catch{}}he()}var $=null;function ce(){$=null,m.classList.remove("menee")}async function ue(e,n){let r=m.scrollLeft,t=_(e,0,Z());$=t,m.classList.add("menee"),await w(n,Je,i=>{$===t&&(m.scrollLeft=E(r,t*R,i),ge())}),$===t&&ce()}function ut(){m.setAttribute("aria-valuemin","0"),m.setAttribute("aria-valuemax",String(b)),a("piste").innerHTML="<i></i>".repeat(v.length),m.addEventListener("scroll",ge,{passive:!0}),m.addEventListener("touchstart",()=>{be=!0,ce()},{passive:!0}),m.addEventListener("keydown",r=>{let t={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:5,PageDown:-5,Home:-1e9,End:1e9}[r.key];t&&(r.preventDefault(),ue(($!=null?$:q)+t,120))});let e=null;m.addEventListener("pointerdown",r=>{r.pointerType!=="mouse"||r.button!==0||(ce(),e={x:r.clientX,de:m.scrollLeft,loin:!1},m.setPointerCapture(r.pointerId),m.classList.add("tiree"))}),m.addEventListener("pointermove",r=>{e&&(Math.abs(r.clientX-e.x)>3&&(e.loin=!0),m.scrollLeft=e.de-(r.clientX-e.x))});let n=r=>{if(!e)return;let t=e.loin;e=null;let i=t?q:Math.round((m.scrollLeft+r.clientX-m.getBoundingClientRect().left-x/2)/R);ue(i,220),m.classList.remove("tiree")};m.addEventListener("pointerup",n),m.addEventListener("pointercancel",n),m.addEventListener("wheel",r=>{Math.abs(r.deltaY)<=Math.abs(r.deltaX)||(r.preventDefault(),m.scrollLeft+=Math.sign(r.deltaY)*R)},{passive:!1})}var ve=e=>{var n;return(n=e.qui)!=null?n:"ton pote"};function mt(e){let n=document.createElement("b");return n.textContent=e,n}var We=e=>[mt(e.matiere),e.libelle?` · ${e.libelle}`:""];async function Le(e,n,r=!1){let t=a("tete");r&&(t.style.minHeight=`${t.offsetHeight}px`,t.classList.add("change"),await Q(180)),a("titre").textContent=e,a("sous").replaceChildren(...n),t.classList.remove("change")}function dt(e){let n=navigator.userAgent,r=a("obtenir"),t=a("ailleurs");/Android/i.test(n)?(r.href="/android.html",r.textContent="Coef sur Android"):!/iPhone|iPod|iPad/.test(n)&&navigator.maxTouchPoints<2&&(t.textContent="Ouvrir Coef sur cet ordinateur",t.href="/app/"),e&&(a("signaler").href+=`?subject=${encodeURIComponent(`Devine ma note, lien ${e}`)}`)}function se(e,n,r=!1){Le(e,[n]);for(let t of["jeu","bas","combien","liste"])a(t).hidden=!0;a("reessayer").hidden=!r,a("suite").hidden=r,a("suite").classList.add("la"),a("page").classList.add("la")}var Be=!1;function ze(e){F=e!==null,D=e!=null?e:V;for(let n of Array.from(a("liste").children))n.classList.toggle("choisi",F&&n.dataset.id===String(e));he()}function xe(e){let n=Se(e.liste,e.note),r=n.length===1;le=new Set(r?[]:n.filter(o=>o.rang===1).map(o=>o.id)),a("combien").textContent=r?"Premier pari":`${n.length} paris`;let t=Be?n:_e(n,e.moi);a("liste").replaceChildren(...t.map(o=>{let s=document.createElement("li");s.dataset.id=String(o.id),s.className=[o.id===e.moi&&"moi",le.has(o.id)&&"premier",F&&o.id===D&&"choisi"].filter(Boolean).join(" ");let u=[["rang",o.rang],["qui",o.id===e.moi?"Toi":o.prenom],["pari",L(o.pari)],["ecart",o.ecart===0?"pile":k(o.ecart)]];for(let f of u){let l=document.createElement("span");l.className=f[0],l.textContent=String(f[1]),s.append(l)}return s.addEventListener("click",()=>ze(F&&D===o.id?null:o.id)),s}));let i=a("toutes");i.hidden=t.length===n.length,i.textContent=`Voir les ${n.length} paris`,i.onclick=()=>{Be=!0,xe(e)}}function Ze(e,n=0){let r=[...e.liste].sort((l,h)=>+(h.id===e.moi)-+(l.id===e.moi)||l.id-h.id);y=je(r.length);let t=ie(r.map(l=>z+l.pari*G()),y),i=new Map(P.map(l=>[l.id,l])),o=r.filter(l=>!i.has(l.id)).length,s=performance.now()+n,u=0,f=0;return P=r.map((l,h)=>{let g=i.get(l.id);if(g)return{...g,y:t[h]};let M=Re(o)*u++,C=U(O-t[h]);return f=Math.max(f,M+C),{id:l.id,initiale:re(l.prenom),pari:l.pari,y:t[h],depart:A.matches?0:s+M,chute:C}}),a("boite").style.height=`${de+Math.max(0,...t)+y+4}px`,A.matches?0:n+f}async function pt(e,n){let r=window.visualViewport?window.innerHeight-window.visualViewport.height>120:!1;scrollTo({top:0,behavior:"smooth"}),await Q(r?380:120),p.focus=e.pari,P=[{id:e.id,initiale:re(e.prenom),pari:e.pari,y:0,depart:A.matches?0:performance.now(),chute:U(O)}],await w(U(O)+120,pe);let t=n>=b/2?0:b,i=o=>v.reduce((s,u)=>Math.abs(u-o)<Math.abs(s-o)?u:s);await w(260+420*(Math.abs(e.pari-t)/b),Ne,o=>{p.focus=E(e.pari,t,o),W(i(p.focus))}),await w(1500+1e3*(Math.abs(n-t)/b),Je,o=>{p.focus=E(t,n,o),W(o===1?n:i(p.focus))}),await Q(220)}async function Ke(e,n){let r=e.note,t=e.liste.find(u=>u.id===e.moi);Qe=!0,V=t.id,p.note=r,m.hidden=!0,I.classList.add("parie"),n?await pt(t,r):I.classList.add("direct"),W(r),p.focus=r,p.tombee=!0,D=t.id;let i=a("jeu");i.setAttribute("role","group"),i.setAttribute("aria-label",`La note : ${L(r)} sur ${L(b)}`),xe(e),I.classList.add("tombee"),t.pari===r&&I.classList.add("pile");let o=Le(Te(t.pari,r,b),[`La note ${ne(ve(e))} en `,...We(e)],n),s=Ze(e,n?520:200);await Promise.all([o,w(n?700:0,Ne,u=>{p.recul=u})]),a("suite").hidden=!1,a("bas").hidden=!0,requestAnimationFrame(()=>requestAnimationFrame(()=>{I.classList.remove("direct"),a("suite").classList.add("la")})),a("page").classList.add("la"),await w(s+60,pe)}function et(e,n,r){let t=r.liste.length,i=40,o=async()=>{if(!(--i<0)){if(document.visibilityState==="visible"){let s=await fe("devinette_lire",{p_code:e,p_jeton:n}).catch(()=>null);s!=null&&s.liste&&s.liste.length!==t&&(t=s.liste.length,xe(s),w(Ze(s)+60,pe))}setTimeout(()=>{o()},9e3)}};setTimeout(()=>{o()},9e3)}var ft=[["prénom refusé","Ce prénom ne passe pas. Choisis-en un autre."],["prénom manquant","Il manque ton prénom."],["complète","Soixante paris, c’est complet."],["introuvable","Ce lien ne marche plus."]];function ht(e,n,r){var h;let t=a("prenom"),i=a("aparte"),o=a("changer"),s=ve(e),u=()=>{let g=document.createElement("a");g.href="/confidentialite.html",g.textContent="Confidentialité",i.classList.remove("rate"),i.replaceChildren(`${s[0].toUpperCase()}${s.slice(1)} verra ton prénom et ton pari, comme ceux qui ont ce lien. Effacés au bout de trente jours. `,g)},f=()=>{Ye=!0,N.textContent="Voir la note",o.hidden=!0,a("signer").classList.add("ouvert"),t.tabIndex=0};u(),t.value=(h=Xe("coef.devine.prenom"))!=null?h:"",t.value&&(o.textContent=`Tu joues en tant que ${t.value}. Changer`,o.hidden=!1),o.addEventListener("click",()=>{f(),t.focus(),t.select()}),t.addEventListener("input",u);let l=!1;a("bas").addEventListener("submit",g=>{if(g.preventDefault(),l)return;let M=t.value.trim();if(!M){f(),t.focus();return}l=!0,N.disabled=!0,fe("devinette_parier",{p_code:n,p_jeton:r,p_prenom:M,p_pari:v[q]}).then(async C=>{Ve("coef.devine.prenom",M),t.blur(),await Ke(C,!0),et(n,r,C)}).catch(C=>{var ye,Me;f(),i.textContent=(Me=(ye=ft.find(tt=>C.message.includes(tt[0])))==null?void 0:ye[1])!=null?Me:"Ça n’est pas parti. Réessaie.",i.classList.add("rate"),N.disabled=!1,l=!1})})}async function bt(){var o,s;let e=Ee(location.search);try{history.replaceState(null,"",`/devine.html${location.search}`)}catch{}if(dt(e),a("reessayer").addEventListener("click",()=>location.reload()),!e){se("Ce lien est incomplet","Demande à ton pote de te le renvoyer.");return}let n=ot(e),r;try{r=await fe("devinette_lire",{p_code:e,p_jeton:n})}catch{se("Pas de réseau","La note attend ton pari.",!0);return}if(!r){se("Ce lien ne marche plus","Il a été retiré, ou il a plus de trente jours.");return}let t=r;if(b=t.sur,v=K(b),Ge=new Set(ee(b)),He(),a("sur").textContent=`/${L(b)}`,Ie(t),(o=T.addEventListener)==null||o.call(T,"change",()=>Ie(t)),j.addEventListener("click",u=>{let f=j.getBoundingClientRect(),l=g=>Math.hypot(S(g.pari)-(u.clientX-f.left),H-3-y/2-g.y-(u.clientY-f.top)),h=[...P].sort((g,M)=>l(g)-l(M))[0];ze(h&&l(h)<Math.max(24,y)&&!(F&&h.id===D)?h.id:null)}),window.addEventListener("resize",()=>{He(),p.tombee&&ie(P.map(u=>z+u.pari*G()),y).forEach((u,f)=>{P[f].y=u}),Y()}),t.note!==void 0&&t.liste){await Ke(t,!1),et(e,n,t);return}document.title=`Devine la note ${ne(ve(t))}`,Le(document.title,We(t)),a("indice").textContent=t.classe===null?"":`Indice : la moyenne était à ${L(Math.round(t.classe*10)/10)}`,a("deja").textContent=(s=Ae(t.prenoms,t.paris))!=null?s:"",ut(),ht(t,e,n);let i=Math.floor(Z()/2);m.scrollLeft=A.matches?i*R:0,ge(),a("page").classList.add("la"),!A.matches&&(await Q(160),!be&&m.scrollLeft===0&&await ue(i,900))}bt();})();
+</script>
+<script>
+/* Mesure d’audience du site (voir la politique de confidentialité) : des totaux par jour et par page — la visite et sa
+   provenance, téléphone ou ordinateur, la langue du navigateur en deux cases, les boutons vers l’app, le calcul fait,
+   la page lue jusqu’en bas. Ni cookie, ni identifiant, ni modèle d’appareil. */
+(() => {
+  try {
+    if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || navigator.webdriver) return;
+    // « ?mesure=non » une fois : ce navigateur n'est plus compté (Noé, ses propres visites) ; « ?mesure=oui » le rallume.
+    try {
+      const choix = new URLSearchParams(location.search).get('mesure');
+      if (choix === 'non') localStorage.setItem('coef.mesure.site', 'non');
+      if (choix === 'oui') localStorage.removeItem('coef.mesure.site');
+      if (localStorage.getItem('coef.mesure.site') === 'non') return;
+    } catch (e) { /* sans stockage, la visite compte comme avant */ }
+    if (/bot|crawl|spider|slurp|preview|headless|lighthouse|inspectiontool|facebookexternalhit|chatgpt-user|perplexity-user|google-read-aloud/i.test(navigator.userAgent)) return;
+    const page = location.pathname.replace(/\/index\.html$/, '/').replace(/^.*\//, '/') || '/';
+    const utm = new URLSearchParams(location.search).get('utm_source') || '';
+    let origine = utm.toLowerCase();
+    if (!origine && document.referrer) origine = new URL(document.referrer).hostname.toLowerCase();
+    const provenances = [
+      ['chatgpt', /chatgpt|openai/], ['perplexity', /perplexity/], ['copilot', /copilot/], ['gemini', /gemini/],
+      ['claude', /claude\.ai/], ['google', /google\./], ['bing', /bing\./], ['duckduckgo', /duckduckgo/],
+      ['ecosia', /ecosia/], ['qwant', /qwant/], ['yahoo', /yahoo/], ['instagram', /instagram/], ['tiktok', /tiktok/],
+      ['youtube', /youtube|youtu\.be/], ['snapchat', /snapchat/], ['facebook', /facebook|fb\.com/],
+      ['reddit', /reddit/], ['x', /(^|\.)x\.com$|twitter|(^|\.)t\.co$/], ['app-store', /apps\.apple\.com/],
+      ['coef', /coef-app\.github\.io/],
+    ];
+    const source = origine ? ((provenances.find(([, motif]) => motif.test(origine)) || ['autre'])[0]) : 'direct';
+    const envoyer = (fonction, corps) => fetch('https://mhwwczsawkikddqkvlir.supabase.co/rest/v1/rpc/' + fonction, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', apikey: 'sb_publishable_4FvZEOa3m4OUUQaoT6QBwA_x6p_GJr9', Authorization: 'Bearer sb_publishable_4FvZEOa3m4OUUQaoT6QBwA_x6p_GJr9' },
+      body: JSON.stringify(corps),
+    }).catch(() => {});
+    envoyer('compter_visite_site', { p_page: page, p_source: source });
+    const telephone = (window.matchMedia && matchMedia('(pointer: coarse)').matches) || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
+    const francais = /^fr\b/i.test(navigator.language || '');
+    envoyer('compter_evenements_site', { p_page: page, p_evenements: [telephone ? 'telephone' : 'ordinateur', francais ? 'francais' : 'autre_langue'] });
+    const deja = new Set();
+    const une = (evenement) => {
+      if (deja.has(evenement)) return;
+      deja.add(evenement);
+      envoyer('compter_evenements_site', { p_page: page, p_evenements: [evenement] });
+    };
+    document.addEventListener('click', (e) => {
+      const lien = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!lien) return;
+      if (/apps\.apple\.com/.test(lien.href)) une('app_store');
+      else if (/\/android\.html$/.test(lien.pathname) || /play\.google\.com/.test(lien.href)) une('android');
+      else if (/^\/app(\/|$)/.test(lien.pathname)) une('coef_web');
+    }, true);
+    document.addEventListener('input', (e) => {
+      if (e.target && e.target.closest && e.target.closest('.calc')) une('calcul');
+    }, true);
+    // « Lu jusqu’en bas » : le bas atteint en faisant défiler, pas une page qui tient sans défiler.
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 160) une('lu_en_entier');
+    }, { passive: true });
+  } catch (e) { /* une mesure qui échoue ne gêne jamais la page */ }
+})();
+</script>
+</body>
+</html>
